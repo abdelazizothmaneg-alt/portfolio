@@ -2674,11 +2674,15 @@
       .creds-grid { grid-template-columns: 1fr; }
     }
     .cred-card {
+      position: relative;
       background: var(--synthesis-card) !important;
       border: 1px solid var(--synthesis-border) !important;
       border-radius: 20px !important;
       padding: 28px 24px !important;
       transition: all 0.3s ease !important;
+    }
+    .cred-card:has(.cred-verify-badge) {
+      cursor: pointer;
     }
     .cred-card:hover {
       background: var(--synthesis-card-hover) !important;
@@ -3247,6 +3251,7 @@
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
+      gap: 16px !important;
       margin-top: 14px !important;
       padding: 2px 6px !important;
       font-family: var(--font-mono) !important;
@@ -3254,6 +3259,10 @@
       color: #86868B !important;
       letter-spacing: 0.08em !important;
       text-transform: uppercase !important;
+    }
+    .frame-caption .hero-location-stack {
+      white-space: pre-line;
+      line-height: 1.55;
     }
 
     /* ============================================================
@@ -4111,6 +4120,11 @@
     }
     .cred-verify-badge:hover {
       color: var(--accent);
+    }
+    .cred-verify-badge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
     .cred-training-tag {
       display: inline-block;
@@ -5181,7 +5195,7 @@ html[dir="rtl"] .lang-toggle {
             <div class="hero-portrait-frame">
               <img src="assets/web/image1.png" alt="Abdelaziz Osman • Lead Architect &amp; PMC Architect">
               <div class="frame-caption">
-                <span data-i18n="heroLocation">Jazan, KSA &bull; Al-Mahalla Al-Kubra, Egypt</span>
+                <span class="hero-location-stack" data-i18n="heroLocation">Jeddah, Saudi Arabia&#10;Al-Mahalla Al-Kubra, EGYPT</span>
                 <span data-i18n="heroCaptionName">ABDELAZIZ OSMAN</span>
               </div>
             </div>
@@ -5662,7 +5676,7 @@ html[dir="rtl"] .lang-toggle {
             <h3 class="cred-title" data-i18n="credTitle2">LEED Green Associate™ (LEED® GA)</h3>
             <div class="cred-issuer" data-i18n="credIssuer2">USGBC / GBCI • Credential #11676431 (Valid to: Apr 2028)</div>
             <p class="cred-desc" data-i18n="credLeedDesc">Sustainable site planning, energy-efficient building envelopes, water conservation, and green building certification criteria.</p>
-            <a class="cred-verify-badge" href="https://www.usgbc.org/people" target="_blank" rel="noopener" data-i18n="verifyLeed">Verify Official Credential (USGBC Directory) ↗</a>
+            <a class="cred-verify-badge" href="https://www.usgbc.org/people/abdelaziz-osman/0011676431" target="_blank" rel="noopener noreferrer" data-i18n="verifyLeed">Verify Official Credential (USGBC Directory) ↗</a>
           </div>
 
           <!-- Credential 3: SCE -->
@@ -7419,7 +7433,7 @@ html[dir="rtl"] .lang-toggle {
 
         heroEyebrow: "Architectural Practice & PMC Governance",
         heroName: "Abdelaziz Osman",
-        heroLocation: "Jazan, KSA / Al-Mahalla Al-Kubra, EGYPT",
+        heroLocation: "Jeddah, Saudi Arabia\nAl-Mahalla Al-Kubra, EGYPT",
         heroCaptionName: "ABDELAZIZ OSMAN",
         heroRole: "Architect Team Leader | Engineering & Project Management Consultant (PMC) | BIM Architect",
         roleLead: "Architect Team Leader",
@@ -7625,7 +7639,7 @@ html[dir="rtl"] .lang-toggle {
 
         heroEyebrow: "الممارسة المعمارية وحوكمة إدارة المشاريع (PMC)",
         heroName: "عبد العزيز عثمان",
-        heroLocation: "جازان، المملكة العربية السعودية / المحلة الكبرى، مصر",
+        heroLocation: "جدة، المملكة العربية السعودية\nالمحلة الكبرى، مصر",
         heroCaptionName: "م. عبد العزيز عثمان",
         heroRole: "معماري رئيسي | استشاري هندسي وإدارة مشاريع (PMC) | معماري نمذجة معلومات البناء (BIM)",
         roleLead: "معماري رئيسي",

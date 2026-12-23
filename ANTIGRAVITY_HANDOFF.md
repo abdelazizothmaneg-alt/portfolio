@@ -729,3 +729,20 @@ Removed all 30 `.project-number` (`PLATE XX / 30`) and 30 `.project-status-tag` 
 
 ## 2026-11-20 — Standardize 16px inset padding frame across all 30 project cards
 Fixed `.project-card:first-child` override in `index.html` and `index-demo.html` (which had `padding: 0 !important;` and `height: 310px !important;`, making the first card in `.featured-projects` and `.projects-grid` — such as ZAN Jazan Waterfront and King Fahd Landmark Towers — flush edge-to-edge without the 16px inset frame). Updated it to `padding: 16px !important; gap: 0 !important; align-items: stretch !important;` and `.project-media` `height: 330px !important;` so all 30 project cards have the exact same framed card aesthetic.
+
+
+## 2026-12-24 — Mobile Hero Fix + 16-Point Craft Polish + Executive Case Briefs + Speed & Tracking
+1. **Critical Mobile Hero Clipping Fix (`index.html` & `index-demo.html`)**:
+   - Removed legacy `.cinematic-hero { max-height: 860px; }` and enforced `#hero.cinematic-hero { max-height: none !important; height: auto !important; overflow: visible !important; }`, which had clipped the CTA buttons and portrait photo on mobile screens.
+2. **16-Point Craft & Anti-Vibe-Code Polish Layer (Promoted to Production `index.html`)**:
+   - Unified Obsidian-Indigo neutral scale (`Hue 232°`: `#090A0F` / `#10121A` / `#161823`) with hue-tinted shadows + top hairline highlights.
+   - 6-stop cubic-eased scrim gradients over `.project-media`.
+   - `100svh` / `94svh` for mobile viewport stability; `overflow-x: clip` (preserving sticky); `white-space: nowrap` on buttons with mobile-safe wrapping on long descriptive pills.
+   - `font-variant-numeric: slashed-zero tabular-nums` on codes/metrics/dates; `hanging-punctuation`; optical active-link highlight bleed; restored `:focus-visible` ring (removed `outline: none`); `isolation: isolate`; GPU-composited transitions + `contain: layout style` + canvas `dpr <= 1.5` + `prefers-reduced-motion`.
+   - Updated meta description / OG / Twitter descriptions to `Architect Team Leader · BIM · PMC`, added `theme-color` and `canonical`.
+3. **Executive Case Study Briefs (Bilingual EN + AR)**:
+   - Added 3-column **Challenge → Leadership & BIM/PMC Action → Outcome** briefs inside the project modal (`#modalCaseBrief`) for the 6 flagship projects (`ZAN Jazan Waterfront`, `King Fahd Landmark Towers`, `Talda Residential Compound`, `Al-Mousa Commercial Complex`, `Jazan Sunset Corniche`, `Jeddah Hospital`), grounded strictly in verified site data.
+4. **Performance & Privacy-Safe Event Tracking**:
+   - Added `fetchpriority="high" decoding="async"` to the hero portrait and `loading="lazy" decoding="async"` across all 30 project card images.
+   - Added lightweight `window.portfolioTrack` helper (UTM capture + resume/WhatsApp/email/LinkedIn/Behance/project-open tracking, auto-bridging to PostHog/GA/Plausible when connected, zero external bloat).
+- Verified 0 JS syntax errors and 100% SHA-256 parity across `PORTFOLIO` and `PORTFOLIO_DEPLOY`.

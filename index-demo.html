@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Abdelaziz Osman</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Abdelaziz Osman — Lead Architect &amp; PMC Architect with 12+ years of experience across Saudi Arabia and Egypt. PMP®, LEED® Green Associate™, Saudi Council of Engineers Accredited.">
+  <meta name="description" content="Abdelaziz Osman — Architect Team Leader · BIM · PMC with 12+ years across Saudi Arabia &amp; Egypt. PMP®, LEED® GA, SCE Professional Architect.">
+  <meta name="theme-color" content="#090A0F">
+  <link rel="canonical" href="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta name="author" content="Abdelaziz Osman">
   <link rel="icon" type="image/jpeg" href="assets/web/profile.jpg">
 
@@ -1988,7 +1990,7 @@
     .cinematic-hero {
       position: relative;
       min-height: 700px;
-      max-height: 860px;
+      max-height: none;
       display: flex;
       align-items: center;
       padding-top: 130px;
@@ -5077,7 +5079,7 @@ html[dir="rtl"] .lang-toggle {
 
     #navbar { position:fixed!important; top:0!important; left:0; right:0; width:100%; box-sizing:border-box; padding:16px 0!important; z-index:1000!important; }
     html { scroll-padding-top:calc(var(--portfolio-nav-height,82px) + 16px)!important; }
-    #hero.cinematic-hero { padding-top:calc(var(--portfolio-nav-height,82px) + 24px)!important; padding-bottom:48px!important; }
+    #hero.cinematic-hero { padding-top:calc(var(--portfolio-nav-height,82px) + 24px)!important; padding-bottom:48px!important; max-height:none!important; height:auto!important; overflow:visible!important; }
     #projectModal { z-index:2000!important; }
     .nav-links a[aria-current="location"] { color:var(--text); text-decoration:underline; text-underline-offset:7px; }
     @media (max-width:900px) { #navbar { padding:12px 0!important; } #hero.cinematic-hero { padding-top:calc(var(--portfolio-nav-height,76px) + 20px)!important; } }
@@ -5097,11 +5099,10 @@ html[dir="rtl"] .lang-toggle {
 
 
     /* ============================================================
-       CRAFT & ANTI-VIBE-CODE POLISH LAYER (DEMO PREVIEW)
-       16-Point Production Design Engineering System
+       CRAFT & ANTI-VIBE-CODE POLISH LAYER (PRODUCTION)
+       16-Point Design Engineering System + Executive Case Briefs
        ============================================================ */
     :root {
-      /* Same-hue obsidian-indigo neutral scale (Hue 232°) */
       --craft-bg: #090A0F;
       --craft-surface: #10121A;
       --craft-surface-elevated: #161823;
@@ -5115,7 +5116,6 @@ html[dir="rtl"] .lang-toggle {
       --craft-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* 1. Never scroll sideways (clip preserves position: sticky) */
     html, body, main {
       overflow-x: clip !important;
       max-width: 100% !important;
@@ -5128,7 +5128,6 @@ html[dir="rtl"] .lang-toggle {
       text-rendering: optimizeLegibility;
     }
 
-    /* 2. Same-hue surfaces + Hue-tinted shadows (no harsh pure-black shadows) */
     .project-card,
     .capability-card,
     .cred-card,
@@ -5138,9 +5137,7 @@ html[dir="rtl"] .lang-toggle {
       background: var(--craft-surface) !important;
       border-color: var(--craft-border) !important;
       box-shadow: var(--craft-shadow-md) !important;
-      /* Fade overlapping things as one composited group */
       isolation: isolate !important;
-      /* Keep animations >= 60fps via layout/style containment & GPU properties */
       contain: layout style;
       transition: transform 0.32s var(--craft-ease),
                   border-color 0.28s var(--craft-ease),
@@ -5156,7 +5153,6 @@ html[dir="rtl"] .lang-toggle {
       box-shadow: var(--craft-shadow-lg) !important;
     }
 
-    /* 3. Eased dark scrim over project media (multi-stop cubic ease, zero banding) */
     .project-media {
       isolation: isolate !important;
       background: var(--craft-bg) !important;
@@ -5182,7 +5178,6 @@ html[dir="rtl"] .lang-toggle {
       will-change: transform;
     }
 
-    /* 4. Never let button text wrap */
     .btn,
     .nav-cta,
     .lang-toggle,
@@ -5201,16 +5196,38 @@ html[dir="rtl"] .lang-toggle {
       }
     }
     @media (max-width: 600px) {
-      .container, .nav-container { padding-inline: 16px !important; box-sizing: border-box !important; }
-      .nav-brand { min-width: 0 !important; flex: 1 1 auto !important; overflow: hidden !important; }
-      .brand-subtitle { font-size: 10px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-      .nav-controls { gap: 6px !important; flex-shrink: 0 !important; }
-      .lang-toggle, .nav-cta { padding: 6px 10px !important; font-size: 11.5px !important; }
+      .container, .nav-container {
+        padding-inline: 16px !important;
+        box-sizing: border-box !important;
+      }
+      .nav-brand {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        overflow: hidden !important;
+      }
+      .brand-subtitle {
+        font-size: 10px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .nav-controls {
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+      }
+      .lang-toggle, .nav-cta {
+        padding: 6px 10px !important;
+        font-size: 11.5px !important;
+      }
       .hero-role-capsules .hero-role-pill,
-      .hero-credentials-bar span:not(.bar-sep) { display: inline-block !important; white-space: normal !important; max-width: 100% !important; box-sizing: border-box !important; }
+      .hero-credentials-bar span:not(.bar-sep) {
+        display: inline-block !important;
+        white-space: normal !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
     }
 
-    /* 5. Slashed zeroes & tabular numerals for codes, numbers, dates, specs */
     .hero-credentials-bar span:not(.bar-sep),
     .hero-monograph-tag,
     .spec-block strong,
@@ -5224,7 +5241,6 @@ html[dir="rtl"] .lang-toggle {
       font-feature-settings: "zero" 1, "tnum" 1 !important;
     }
 
-    /* 6. Hang quote marks outside the text + no thin fonts on small text */
     p, blockquote, .hero-bio, .section-lead, .project-summary {
       hanging-punctuation: first allow-end last;
       font-weight: 400;
@@ -5239,7 +5255,6 @@ html[dir="rtl"] .lang-toggle {
       font-weight: 500 !important;
     }
 
-    /* 7. Highlights stick out past the text optically (no shift to text alignment) */
     .nav-links a[aria-current="location"] {
       background: rgba(214, 220, 255, 0.09);
       padding-inline: 0.55em;
@@ -5255,7 +5270,6 @@ html[dir="rtl"] .lang-toggle {
       border-color: rgba(214, 220, 255, 0.10) !important;
     }
 
-    /* 8. Never remove focus ring — crisp high-contrast keyboard focus */
     a:focus-visible,
     button:focus-visible,
     [role="button"]:focus-visible,
@@ -5264,7 +5278,6 @@ html[dir="rtl"] .lang-toggle {
       outline-offset: 3px !important;
     }
 
-    /* 9. Fewer alignment lines — align section leads & hero text strictly to left/right rail */
     .section-lead,
     .hero-bio {
       max-width: 64ch !important;
@@ -5280,7 +5293,48 @@ html[dir="rtl"] .lang-toggle {
       transform: translateY(-1px) !important;
     }
 
-    /* 10. Status / Error messaging: explicit badge + words, never raw red alone */
+    /* Executive Case Study Brief inside Project Modal */
+    .exec-brief-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    @media (max-width: 780px) {
+      .exec-brief-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .exec-brief-card {
+      background: rgba(214, 220, 255, 0.035);
+      border: 1px solid rgba(214, 220, 255, 0.10);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: inset 0 1px 0 rgba(226, 232, 255, 0.05);
+    }
+    .exec-brief-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A7B0D6;
+      margin-bottom: 6px;
+    }
+    html[dir="rtl"] .exec-brief-label {
+      font-family: var(--font-arabic-display), var(--font-arabic), serif;
+      letter-spacing: 0;
+      font-size: 12px;
+    }
+    .exec-brief-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #E6E9FA;
+      font-weight: 400;
+    }
+
     #galleryError:not([hidden]) {
       display: inline-flex;
       align-items: center;
@@ -5293,7 +5347,6 @@ html[dir="rtl"] .lang-toggle {
       font-weight: 500;
     }
 
-    /* 11. Respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -5400,7 +5453,7 @@ html[dir="rtl"] .lang-toggle {
 
           <div class="hero-portrait-column">
             <div class="hero-portrait-frame">
-              <img src="assets/web/image1.png" alt="Abdelaziz Osman • Lead Architect &amp; PMC Architect">
+              <img src="assets/web/image1.png" alt="Abdelaziz Osman • Architect Team Leader · BIM · PMC" fetchpriority="high" decoding="async">
               <div class="frame-caption">
                 <span class="hero-location-stack" data-i18n="heroLocation">Jeddah, Saudi Arabia&#10;Al-Mahalla Al-Kubra, EGYPT</span>
                 <span data-i18n="heroCaptionName">ABDELAZIZ OSMAN</span>
@@ -5509,7 +5562,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="towers" data-region="ksa"  tabindex="0" role="button" aria-label="View King Fahd Landmark Towers project details" onclick="openProjectGallery(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(7);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Riyadh, KSA" data-ar="الرياض، السعودية">Riyadh, KSA</span>
-                <img src="assets/web/king_fahd_cam01.webp" alt="King Fahd Landmark Towers" loading="lazy">
+                <img src="assets/web/king_fahd_cam01.webp" alt="King Fahd Landmark Towers" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Architectural & Facade Design, 3D Visualization" data-ar="تصميم معماري وتطوير واجهات وإظهار 3D">Architectural & Facade Design, 3D Visualization</span>
@@ -5523,7 +5576,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="commercial" data-region="ksa"  data-featured="true" tabindex="0" role="button" aria-label="View Al-Mousa Commercial & Business Complex project details" onclick="openProjectGallery(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(1);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/image18.jpg" alt="Al-Mousa Commercial & Business Complex" loading="lazy">
+                <img src="assets/web/image18.jpg" alt="Al-Mousa Commercial & Business Complex" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Consultant Architect" data-ar="استشاري معماري رئيسي">Lead Consultant Architect</span>
@@ -5537,7 +5590,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="masterplan" data-region="egypt"  data-featured="true" tabindex="0" role="button" aria-label="View Talda Residential Compound project details" onclick="openProjectGallery(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(0);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Mostakbal City, Egypt" data-ar="مستقبل سيتي، مصر">Mostakbal City, Egypt</span>
-                <img src="assets/web/talda_slope.webp" alt="Talda Residential Compound" loading="lazy">
+                <img src="assets/web/talda_slope.webp" alt="Talda Residential Compound" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Architect & Master Planner" data-ar="كبير المعماريين ومخطط عام المشروع">Lead Architect & Master Planner</span>
@@ -5551,7 +5604,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="masterplan" data-region="ksa"  data-featured="true" tabindex="0" role="button" aria-label="View Jazan Sunset Corniche Waterfront project details" onclick="openProjectGallery(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(6);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/behance-galleries/corniche-photo-00.webp" alt="Jazan Sunset Corniche Waterfront" loading="lazy">
+                <img src="assets/web/behance-galleries/corniche-photo-00.webp" alt="Jazan Sunset Corniche Waterfront" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="PMC Lead Consultant & Urban Designer" data-ar="استشاري إدارة المشاريع (PMC) ومصمم حضري">PMC Lead Consultant & Urban Designer</span>
@@ -5583,7 +5636,7 @@ html[dir="rtl"] .lang-toggle {
 
         <div class="projects-grid">
 <article class="project-card" data-project-id="zan-jazan-waterfront" data-category="masterplan" data-region="ksa" tabindex="0" role="button" aria-label="View ZAN Jazan Waterfront — Hospitality &amp; Commercial project details" onclick="openProjectGallery(23)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(23);}">
-<div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-zan/zan-jazan-masterplan-cover.webp" alt="ZAN Jazan Waterfront — Hospitality &amp; Commercial" loading="lazy"></div>
+<div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-zan/zan-jazan-masterplan-cover.webp" alt="ZAN Jazan Waterfront — Hospitality &amp; Commercial" loading="lazy" decoding="async"></div>
 <div class="project-info"><span class="project-role-text" data-en="Architectural Review, Coordination &amp; Permitting" data-ar="مراجعة معمارية وتنسيق وتراخيص">Architectural Review, Coordination &amp; Permitting</span><h3 class="project-title" data-en="ZAN Jazan Waterfront — Hospitality &amp; Commercial" data-ar="واجهة زان بجازان — مشروع فندقي وتجاري">ZAN Jazan Waterfront — Hospitality &amp; Commercial</h3><p class="project-summary" data-en="Mixed-use waterfront masterplan in Jazan for Al Soliman Real Estate Co., integrating retail, offices, residences, branded residences, hotel and resort facilities with public waterfront spaces. Personal scope: architectural review, multidisciplinary coordination and permitting." data-ar="مخطط واجهة بحرية متعدد الاستخدامات في جازان لصالح شركة السليمان العقارية، يجمع التجارة والمكاتب والسكن والوحدات السكنية ذات العلامة الفندقية والفندق والمنتجع والفراغات العامة على الواجهة البحرية. نطاق المشاركة: المراجعة المعمارية، والتنسيق بين التخصصات، وأعمال التراخيص.">Mixed-use waterfront masterplan in Jazan for Al Soliman Real Estate Co., integrating retail, offices, residences, branded residences, hotel and resort facilities with public waterfront spaces. Personal scope: architectural review, multidisciplinary coordination and permitting.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Site Area" data-ar="مساحة الموقع">Site Area</span><strong data-en="302,473 m²" data-ar="302,473 م²">302,473 m²</strong></div><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong data-en="Mixed-use Waterfront" data-ar="واجهة بحرية متعددة الاستخدامات">Mixed-use Waterfront</strong></div><div class="spec-block"><span class="spec-label" data-en="Client" data-ar="العميل">Client</span><strong data-en="Al Soliman Real Estate Co." data-ar="شركة السليمان العقارية">Al Soliman Real Estate Co.</strong></div><div class="spec-block"><span class="spec-label" data-en="Scope" data-ar="نطاق المشاركة">Scope</span><strong data-en="Review / Coordination / Permitting" data-ar="مراجعة وتنسيق وتراخيص">Review / Coordination / Permitting</strong></div></div></div></article>
 
 
@@ -5591,7 +5644,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="commercial" data-region="ksa"  data-featured="true" tabindex="0" role="button" aria-label="View Lulu & Jarir Strip Mall Hub project details" onclick="openProjectGallery(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(2);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/strip_mall_cover.jpg" alt="Lulu & Jarir Strip Mall Hub" loading="lazy">
+                <img src="assets/web/strip_mall_cover.jpg" alt="Lulu & Jarir Strip Mall Hub" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="PMC Lead Consultant & Architect of Record" data-ar="استشاري إدارة المشاريع (PMC) والمعماري المعتمد">PMC Lead Consultant & Architect of Record</span>
@@ -5605,7 +5658,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="villas" data-region="egypt"  data-featured="true" tabindex="0" role="button" aria-label="View Vivienda Residential Compound project details" onclick="openProjectGallery(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(3);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Egypt" data-ar="مصر">Egypt</span>
-                <img src="assets/web/behance_vivienda.jpg" alt="Vivienda Residential Compound" loading="lazy">
+                <img src="assets/web/behance_vivienda.jpg" alt="Vivienda Residential Compound" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Architect & Master Planner" data-ar="كبير المعماريين ومخطط عام المشروع">Lead Architect & Master Planner</span>
@@ -5619,7 +5672,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="commercial" data-region="egypt"  data-featured="true" tabindex="0" role="button" aria-label="View Pearl Des Rois Mixed-Use Complex project details" onclick="openProjectGallery(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(4);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="New Cairo, Egypt" data-ar="القاهرة الجديدة، مصر">New Cairo, Egypt</span>
-                <img src="assets/web/pearl_des_rois_main.webp" alt="Pearl Des Rois Mixed-Use Complex" loading="lazy">
+                <img src="assets/web/pearl_des_rois_main.webp" alt="Pearl Des Rois Mixed-Use Complex" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Architect & 3D Visualizer" data-ar="كبير المعماريين ومصمم الإظهار المعماري 3D">Lead Architect & 3D Visualizer</span>
@@ -5633,7 +5686,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="towers" data-region="ksa"  data-featured="true" tabindex="0" role="button" aria-label="View Ouroba Business Towers project details" onclick="openProjectGallery(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(5);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Riyadh, KSA" data-ar="الرياض، السعودية">Riyadh, KSA</span>
-                <img src="assets/web/ouroba_cam01.webp" alt="Ouroba Business Towers" loading="lazy">
+                <img src="assets/web/ouroba_cam01.webp" alt="Ouroba Business Towers" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Concept & Facade Architect" data-ar="معماري رئيسي للفكرة والواجهات">Lead Concept & Facade Architect</span>
@@ -5649,7 +5702,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="towers" data-region="egypt"  tabindex="0" role="button" aria-label="View Obelisko Capitale Iconic Tower project details" onclick="openProjectGallery(8)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(8);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="New Administrative Capital, Egypt" data-ar="العاصمة الإدارية، مصر">New Administrative Capital, Egypt</span>
-                <img src="assets/web/behance_obelisko-capitale.jpg" alt="Obelisko Capitale Iconic Tower" loading="lazy">
+                <img src="assets/web/behance_obelisko-capitale.jpg" alt="Obelisko Capitale Iconic Tower" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Senior 3D Architectural Visualizer" data-ar="كبير مصممي الإظهار المعماري 3D">Senior 3D Architectural Visualizer</span>
@@ -5663,7 +5716,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="commercial" data-region="ksa"  tabindex="0" role="button" aria-label="View The Arched Arcade Commercial Plaza (A-55) project details" onclick="openProjectGallery(9)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(9);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/a55_cam01.webp" alt="The Arched Arcade Commercial Plaza (A-55)" loading="lazy">
+                <img src="assets/web/a55_cam01.webp" alt="The Arched Arcade Commercial Plaza (A-55)" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Architect Team Leader" data-ar="رئيس فريق التصميم المعماري">Architect Team Leader</span>
@@ -5677,7 +5730,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="towers" data-region="ksa"  tabindex="0" role="button" aria-label="View Corporate HQ 37 Commercial Building project details" onclick="openProjectGallery(10)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(10);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/a37_cam01.webp" alt="Corporate HQ 37 Commercial Building" loading="lazy">
+                <img src="assets/web/a37_cam01.webp" alt="Corporate HQ 37 Commercial Building" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Architect Team Leader & Lead Designer" data-ar="رئيس فريق التصميم المعماري ومصمم رئيسي">Architect Team Leader & Lead Designer</span>
@@ -5691,7 +5744,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="commercial" data-region="egypt"  tabindex="0" role="button" aria-label="View Emaar Mivida Boulevard Commercial project details" onclick="openProjectGallery(11)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(11);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="New Cairo, Egypt" data-ar="القاهرة الجديدة، مصر">New Cairo, Egypt</span>
-                <img src="assets/web/behance_emaar-mivida-boulevard.jpg" alt="Emaar Mivida Boulevard Commercial" loading="lazy">
+                <img src="assets/web/behance_emaar-mivida-boulevard.jpg" alt="Emaar Mivida Boulevard Commercial" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Senior 3D Architectural Visualizer" data-ar="كبير مصممي الإظهار المعماري 3D">Senior 3D Architectural Visualizer</span>
@@ -5706,7 +5759,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="masterplan" data-region="ksa"  tabindex="0" role="button" aria-label="View Sabya Gardens Residential Compound project details" onclick="openProjectGallery(12)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(12);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Sabya, KSA" data-ar="صبيا، السعودية">Sabya, KSA</span>
-                <img src="assets/web/portfolio-source-originals/sabya-gardens-cover.webp" alt="Sabya Gardens Residential Compound" loading="lazy">
+                <img src="assets/web/portfolio-source-originals/sabya-gardens-cover.webp" alt="Sabya Gardens Residential Compound" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Architect" data-ar="كبير المعماريين">Lead Architect & Urban Planner</span>
@@ -5720,7 +5773,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="masterplan" data-region="ksa"  tabindex="0" role="button" aria-label="View Salim Babgi Mixed-Use Residential Complex project details" onclick="openProjectGallery(13)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(13);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Abu Arish, KSA" data-ar="أبو عريش، السعودية">Abu Arish, KSA</span>
-                <img src="assets/web/image5.jpg" alt="Salim Babgi Mixed-Use Residential Complex" loading="lazy">
+                <img src="assets/web/image5.jpg" alt="Salim Babgi Mixed-Use Residential Complex" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Architect Team Leader & Master Planner" data-ar="رئيس فريق التصميم المعماري والمخطط العام">Architect Team Leader & Master Planner</span>
@@ -5734,7 +5787,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="masterplan" data-region="ksa"  tabindex="0" role="button" aria-label="View Al Hada Luxury Gated Community project details" onclick="openProjectGallery(14)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(14);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Al Hada, KSA" data-ar="الهدا، السعودية">Al Hada, KSA</span>
-                <img src="assets/web/alhada_master.webp" alt="Al Hada Luxury Gated Community" loading="lazy">
+                <img src="assets/web/alhada_master.webp" alt="Al Hada Luxury Gated Community" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Architect & Master Planner" data-ar="كبير المعماريين ومخطط عام المشروع">Lead Architect & Master Planner</span>
@@ -5748,7 +5801,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="masterplan" data-region="egypt"  tabindex="0" role="button" aria-label="View Armonia New Capital Gated Community project details" onclick="openProjectGallery(15)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(15);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="New Administrative Capital, Egypt" data-ar="العاصمة الإدارية، مصر">New Administrative Capital, Egypt</span>
-                <img src="assets/web/behance_armonia-new-capital.jpg" alt="Armonia New Capital Gated Community" loading="lazy">
+                <img src="assets/web/behance_armonia-new-capital.jpg" alt="Armonia New Capital Gated Community" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Senior 3D Architectural Visualizer" data-ar="كبير مصممي الإظهار المعماري 3D">Senior 3D Architectural Visualizer</span>
@@ -5763,7 +5816,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="masterplan" data-region="egypt"  tabindex="0" role="button" aria-label="View Addengreens Urban Residential Community project details" onclick="openProjectGallery(17)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(17);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Zagazig, Egypt" data-ar="الزقازيق، مصر">Zagazig, Egypt</span>
-                <img src="assets/web/behance_addengreens-zagazig.jpg" alt="Addengreens Urban Residential Community" loading="lazy">
+                <img src="assets/web/behance_addengreens-zagazig.jpg" alt="Addengreens Urban Residential Community" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Architect & Master Planner" data-ar="كبير المعماريين ومخطط عام المشروع">Lead Architect & Master Planner</span>
@@ -5777,7 +5830,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="villas" data-region="ksa"  tabindex="0" role="button" aria-label="View The Fluted Boutique Villas (A-114) project details" onclick="openProjectGallery(18)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(18);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/a114_cam01.webp" alt="The Fluted Boutique Villas (A-114)" loading="lazy">
+                <img src="assets/web/a114_cam01.webp" alt="The Fluted Boutique Villas (A-114)" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Architect Team Leader & Lead Designer" data-ar="رئيس فريق التصميم المعماري ومصمم رئيسي">Architect Team Leader & Lead Designer</span>
@@ -5791,7 +5844,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="villas" data-region="ksa"  tabindex="0" role="button" aria-label="View The Monolithic Cube Townhomes (A-115) project details" onclick="openProjectGallery(19)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(19);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/a115_cam03.webp" alt="The Monolithic Cube Townhomes (A-115)" loading="lazy">
+                <img src="assets/web/a115_cam03.webp" alt="The Monolithic Cube Townhomes (A-115)" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Concept & Executive Architect" data-ar="معماري رئيسي للفكرة والتصميم التنفيذي">Lead Concept & Executive Architect</span>
@@ -5805,7 +5858,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="villas" data-region="ksa"  tabindex="0" role="button" aria-label="View The Modern Mashrabiya Villas (A-50) project details" onclick="openProjectGallery(20)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(20);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/a50_cam01.webp" alt="The Modern Mashrabiya Villas (A-50)" loading="lazy">
+                <img src="assets/web/a50_cam01.webp" alt="The Modern Mashrabiya Villas (A-50)" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Architect & Environmental Designer" data-ar="معماري رئيسي ومصمم بيئي">Lead Architect & Environmental Designer</span>
@@ -5819,7 +5872,7 @@ html[dir="rtl"] .lang-toggle {
 <article class="project-card" data-category="villas" data-region="ksa"  tabindex="0" role="button" aria-label="View The Modern Wing Townhomes (A-49) project details" onclick="openProjectGallery(21)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(21);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/a49_cam01.webp" alt="The Modern Wing Townhomes (A-49)" loading="lazy">
+                <img src="assets/web/a49_cam01.webp" alt="The Modern Wing Townhomes (A-49)" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Concept & Executive Architect" data-ar="معماري رئيسي للفكرة والتصميم التنفيذي">Lead Concept & Executive Architect</span>
@@ -5831,20 +5884,20 @@ html[dir="rtl"] .lang-toggle {
               </div>
             </article>
 <article class="project-card" data-category="commercial" data-region="ksa" tabindex="0" role="button" aria-label="View Nahdi Care Clinics &amp; Retail project details" onclick="openProjectGallery(22)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(22);}">
-<div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-zan/nahdi-care-01.webp" alt="Nahdi Care Clinics &amp; Retail" loading="lazy"></div>
+<div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-zan/nahdi-care-01.webp" alt="Nahdi Care Clinics &amp; Retail" loading="lazy" decoding="async"></div>
 <div class="project-info"><span class="project-role-text" data-en="Architectural Review, Coordination &amp; Permitting" data-ar="مراجعة معمارية وتنسيق وتراخيص">Architectural Review, Coordination &amp; Permitting</span><h3 class="project-title" data-en="Nahdi Care Clinics &amp; Retail" data-ar="عيادات النهدي كير والمحلات التجارية">Nahdi Care Clinics &amp; Retail</h3><p class="project-summary" data-en="Clinic and retail development in Jazan. Architectural review, multidisciplinary coordination and building-permit work." data-ar="مشروع عيادات ومحلات تجارية في جازان. نطاق المشاركة: المراجعة المعمارية، والتنسيق بين التخصصات، وأعمال تراخيص البناء.">Clinic and retail development in Jazan. Architectural review, multidisciplinary coordination and building-permit work.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong data-en="Clinics &amp; Retail" data-ar="عيادات ومحلات">Clinics &amp; Retail</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong data-en="Review / Coordination" data-ar="مراجعة وتنسيق">Review / Coordination</strong></div><div class="spec-block"><span class="spec-label" data-en="Scope" data-ar="النطاق">Scope</span><strong data-en="Permitting" data-ar="تراخيص">Permitting</strong></div></div></div></article>
 
-<article class="project-card" data-category="commercial" data-region="unspecified" tabindex="0" role="button" aria-label="View D.M.C Office project details" onclick="openProjectGallery(24)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(24);}"><div class="project-media"><img src="assets/web/behance-galleries/dmc-03.webp" alt="D.M.C Office" loading="lazy"></div><div class="project-info"><span class="project-role-text" data-en="Interior Design &amp; 3D Visualization" data-ar="تصميم داخلي وإظهار ثلاثي الأبعاد">Interior Design &amp; 3D Visualization</span><h3 class="project-title" data-en="D.M.C Office" data-ar="مكاتب D.M.C">D.M.C Office</h3><p class="project-summary" data-en="Office interior design and 3D visualization developed as a collaborative project." data-ar="تصميم داخلي لمكاتب وإظهار ثلاثي الأبعاد ضمن عمل مشترك.">Office interior design and 3D visualization developed as a collaborative project.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong data-en="Office Interiors" data-ar="مكاتب داخلية">Office Interiors</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong data-en="Interior Design &amp; 3D Visualization" data-ar="تصميم داخلي وإظهار ثلاثي الأبعاد">Interior Design &amp; 3D Visualization</strong></div></div></div></article>
+<article class="project-card" data-category="commercial" data-region="unspecified" tabindex="0" role="button" aria-label="View D.M.C Office project details" onclick="openProjectGallery(24)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(24);}"><div class="project-media"><img src="assets/web/behance-galleries/dmc-03.webp" alt="D.M.C Office" loading="lazy" decoding="async"></div><div class="project-info"><span class="project-role-text" data-en="Interior Design &amp; 3D Visualization" data-ar="تصميم داخلي وإظهار ثلاثي الأبعاد">Interior Design &amp; 3D Visualization</span><h3 class="project-title" data-en="D.M.C Office" data-ar="مكاتب D.M.C">D.M.C Office</h3><p class="project-summary" data-en="Office interior design and 3D visualization developed as a collaborative project." data-ar="تصميم داخلي لمكاتب وإظهار ثلاثي الأبعاد ضمن عمل مشترك.">Office interior design and 3D visualization developed as a collaborative project.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong data-en="Office Interiors" data-ar="مكاتب داخلية">Office Interiors</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong data-en="Interior Design &amp; 3D Visualization" data-ar="تصميم داخلي وإظهار ثلاثي الأبعاد">Interior Design &amp; 3D Visualization</strong></div></div></div></article>
 
-<article class="project-card" data-category="masterplan" data-region="ksa" tabindex="0" role="button" aria-label="View Daghriri Park project details" onclick="openProjectGallery(25)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(25);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-originals/daghriri-park-cover.webp" alt="Daghriri Park" loading="lazy"></div><div class="project-info"><span class="project-role-text" data-en="Masterplanning, Architectural &amp; Landscape Design" data-ar="تخطيط موقع وتصميم معماري ولاندسكيب">Masterplanning, Architectural &amp; Landscape Design</span><h3 class="project-title" data-en="Daghriri Park" data-ar="حديقة الدغريري">Daghriri Park</h3><p class="project-summary" data-en="Integrated architectural and landscape design bringing buildings, circulation and planted public spaces together within one site plan." data-ar="تصميم متكامل للمباني واللاندسكيب يجمع الكتل المعمارية ومسارات الحركة والفراغات العامة المزروعة ضمن مخطط موقع واحد.">Integrated architectural and landscape design bringing buildings, circulation and planted public spaces together within one site plan.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong data-en="Public Realm &amp; Landscape" data-ar="فراغات عامة ولاندسكيب">Public Realm &amp; Landscape</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong data-en="Masterplanning, Architectural &amp; Landscape Design" data-ar="تخطيط موقع وتصميم معماري ولاندسكيب">Masterplanning, Architectural &amp; Landscape Design</strong></div></div></div></article>
-<article class="project-card" data-project-id="al-barrak-warehouses" data-category="commercial" data-region="ksa" tabindex="0" role="button" aria-label="View Al Barrak Warehouses &amp; Administrative Offices project details" onclick="openProjectGallery(26)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(26);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-royal-commission/al-barrak-warehouses.webp" alt="Al Barrak Warehouses &amp; Administrative Offices" loading="lazy"></div><div class="project-info"><span class="project-role-text" data-en="Architectural Design" data-ar="تصميم معماري">Architectural Design</span><h3 class="project-title" data-en="Al Barrak Warehouses &amp; Administrative Offices" data-ar="مستودعات ومكاتب شركة عبدالله عبدالوهاب البراك وأولاده">Al Barrak Warehouses &amp; Administrative Offices</h3><p class="project-summary" data-en="Warehouse and administrative-office development for Abdullah Abdulwahab Al Barrak &amp; Sons. Personal scope: architectural design. The project documentation identifies the Royal Commission regulatory context." data-ar="مشروع مستودعات ومكاتب إدارية لشركة عبدالله عبدالوهاب البراك وأولاده. نطاق المشاركة الشخصي: التصميم المعماري، ضمن مشروع تشير مستنداته إلى متطلبات الهيئة الملكية.">Warehouse and administrative-office development for Abdullah Abdulwahab Al Barrak &amp; Sons. Personal scope: architectural design. The project documentation identifies the Royal Commission regulatory context.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong class="spec-value" data-en="Industrial &amp; Logistics" data-ar="صناعي ولوجستي">Industrial &amp; Logistics</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong class="spec-value" data-en="Architectural Design" data-ar="تصميم معماري">Architectural Design</strong></div></div></div></article>
-<article class="project-card" data-project-id="saudi-coffee-factory" data-category="commercial" data-region="ksa" tabindex="0" role="button" aria-label="View Saudi Coffee Company Factory project details" onclick="openProjectGallery(27)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(27);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-royal-commission/saudi-coffee-factory.webp" alt="Saudi Coffee Company Factory" loading="lazy"></div><div class="project-info"><span class="project-role-text" data-en="Design Review &amp; Authority Compliance" data-ar="مراجعة التصميم والامتثال لمتطلبات الهيئة">Design Review &amp; Authority Compliance</span><h3 class="project-title" data-en="Saudi Coffee Company Factory" data-ar="مصنع شركة القهوة السعودية">Saudi Coffee Company Factory</h3><p class="project-summary" data-en="Coffee factory development. Personal scope: design review, verification against Royal Commission requirements, and coordination of project submissions through its review and approval process. The project board identifies safety drawings as the documented scope." data-ar="مشروع مصنع للقهوة. نطاق المشاركة: مراجعة التصميم، والتحقق من الامتثال لاشتراطات الهيئة الملكية، ومتابعة تقديم المشروع ومراجعته وإجراءات اعتماده لديها. وتحدد لوحة المشروع مخططات الأمن والسلامة ضمن النطاق الموثق.">Coffee factory development. Personal scope: design review, verification against Royal Commission requirements, and coordination of project submissions through its review and approval process. The project board identifies safety drawings as the documented scope.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong class="spec-value" data-en="Food Manufacturing" data-ar="تصنيع الأغذية">Food Manufacturing</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong class="spec-value" data-en="Design Review &amp; Authority Compliance" data-ar="مراجعة التصميم والامتثال لمتطلبات الهيئة">Design Review &amp; Authority Compliance</strong></div></div></div></article>
-<article class="project-card" data-project-id="red-sea-marine-ship-repair" data-category="masterplan" data-region="ksa" tabindex="0" role="button" aria-label="View Red Sea Marine — Ship Repair Yard project details" onclick="openProjectGallery(28)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(28);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-royal-commission/red-sea-marine-ship-repair.webp" alt="Red Sea Marine — Ship Repair Yard" loading="lazy"></div><div class="project-info"><span class="project-role-text" data-en="Design Review &amp; Authority Compliance" data-ar="مراجعة التصميم والامتثال لمتطلبات الهيئة">Design Review &amp; Authority Compliance</span><h3 class="project-title" data-en="Red Sea Marine — Ship Repair Yard" data-ar="ريد سي مارين — حوض إصلاح السفن">Red Sea Marine — Ship Repair Yard</h3><p class="project-summary" data-en="Ship repair yard in Jazan incorporating workshops, administration and marine facilities. Personal scope: design review, verification against Royal Commission requirements, and coordination of project review and approval procedures." data-ar="حوض لإصلاح السفن في جازان يضم ورشًا ومباني إدارية ومرافق بحرية. نطاق المشاركة: مراجعة التصميم، والتحقق من الامتثال لاشتراطات الهيئة الملكية، ومتابعة إجراءات مراجعة المشروع واعتماده لديها.">Ship repair yard in Jazan incorporating workshops, administration and marine facilities. Personal scope: design review, verification against Royal Commission requirements, and coordination of project review and approval procedures.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong class="spec-value" data-en="Marine &amp; Industrial" data-ar="بحري وصناعي">Marine &amp; Industrial</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong class="spec-value" data-en="Design Review &amp; Authority Compliance" data-ar="مراجعة التصميم والامتثال لمتطلبات الهيئة">Design Review &amp; Authority Compliance</strong></div></div></div></article>
-<article class="project-card" data-project-id="tuhama-coast" data-category="commercial" data-region="ksa" tabindex="0" role="button" aria-label="View Tuhama Coast — Applied Design project details" onclick="openProjectGallery(29)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(29);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/behance-galleries/tuhama-night-01.webp" alt="Tuhama Coast — Applied Design" loading="lazy"></div><div class="project-info"><span class="project-role-text" data-en="Architectural Design, Coordination &amp; Visualization" data-ar="تصميم معماري وتنسيق وإظهار">Architectural Design, Coordination &amp; Visualization</span><h3 class="project-title" data-en="Tuhama Coast — Applied Design" data-ar="ساحل تهامة — تطبيقات الهوية العمرانية">Tuhama Coast — Applied Design</h3><p class="project-summary" data-en="Architectural design exploring Tuhama Coast local character through building masses, openings, materials and facade details. Presented as a separate scope from the Daghriri Park site and landscape work." data-ar="تطبيق الطابع المحلي لساحل تهامة في الكتل المعمارية والفتحات والمواد وتفاصيل الواجهات، ضمن نطاق مستقل عن أعمال تخطيط الموقع واللاندسكيب لحديقة الدغريري.">Architectural design exploring Tuhama Coast local character through building masses, openings, materials and facade details. Presented as a separate scope from the Daghriri Park site and landscape work.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong class="spec-value" data-en="Contextual Architecture" data-ar="عمارة تعكس الطابع المحلي">Contextual Architecture</strong></div><div class="spec-block"><span class="spec-label" data-en="Scope" data-ar="النطاق">Scope</span><strong class="spec-value" data-en="Architectural Character &amp; Facades" data-ar="الطابع المعماري والواجهات">Architectural Character &amp; Facades</strong></div></div></div></article>
+<article class="project-card" data-category="masterplan" data-region="ksa" tabindex="0" role="button" aria-label="View Daghriri Park project details" onclick="openProjectGallery(25)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(25);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-originals/daghriri-park-cover.webp" alt="Daghriri Park" loading="lazy" decoding="async"></div><div class="project-info"><span class="project-role-text" data-en="Masterplanning, Architectural &amp; Landscape Design" data-ar="تخطيط موقع وتصميم معماري ولاندسكيب">Masterplanning, Architectural &amp; Landscape Design</span><h3 class="project-title" data-en="Daghriri Park" data-ar="حديقة الدغريري">Daghriri Park</h3><p class="project-summary" data-en="Integrated architectural and landscape design bringing buildings, circulation and planted public spaces together within one site plan." data-ar="تصميم متكامل للمباني واللاندسكيب يجمع الكتل المعمارية ومسارات الحركة والفراغات العامة المزروعة ضمن مخطط موقع واحد.">Integrated architectural and landscape design bringing buildings, circulation and planted public spaces together within one site plan.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong data-en="Public Realm &amp; Landscape" data-ar="فراغات عامة ولاندسكيب">Public Realm &amp; Landscape</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong data-en="Masterplanning, Architectural &amp; Landscape Design" data-ar="تخطيط موقع وتصميم معماري ولاندسكيب">Masterplanning, Architectural &amp; Landscape Design</strong></div></div></div></article>
+<article class="project-card" data-project-id="al-barrak-warehouses" data-category="commercial" data-region="ksa" tabindex="0" role="button" aria-label="View Al Barrak Warehouses &amp; Administrative Offices project details" onclick="openProjectGallery(26)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(26);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-royal-commission/al-barrak-warehouses.webp" alt="Al Barrak Warehouses &amp; Administrative Offices" loading="lazy" decoding="async"></div><div class="project-info"><span class="project-role-text" data-en="Architectural Design" data-ar="تصميم معماري">Architectural Design</span><h3 class="project-title" data-en="Al Barrak Warehouses &amp; Administrative Offices" data-ar="مستودعات ومكاتب شركة عبدالله عبدالوهاب البراك وأولاده">Al Barrak Warehouses &amp; Administrative Offices</h3><p class="project-summary" data-en="Warehouse and administrative-office development for Abdullah Abdulwahab Al Barrak &amp; Sons. Personal scope: architectural design. The project documentation identifies the Royal Commission regulatory context." data-ar="مشروع مستودعات ومكاتب إدارية لشركة عبدالله عبدالوهاب البراك وأولاده. نطاق المشاركة الشخصي: التصميم المعماري، ضمن مشروع تشير مستنداته إلى متطلبات الهيئة الملكية.">Warehouse and administrative-office development for Abdullah Abdulwahab Al Barrak &amp; Sons. Personal scope: architectural design. The project documentation identifies the Royal Commission regulatory context.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong class="spec-value" data-en="Industrial &amp; Logistics" data-ar="صناعي ولوجستي">Industrial &amp; Logistics</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong class="spec-value" data-en="Architectural Design" data-ar="تصميم معماري">Architectural Design</strong></div></div></div></article>
+<article class="project-card" data-project-id="saudi-coffee-factory" data-category="commercial" data-region="ksa" tabindex="0" role="button" aria-label="View Saudi Coffee Company Factory project details" onclick="openProjectGallery(27)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(27);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-royal-commission/saudi-coffee-factory.webp" alt="Saudi Coffee Company Factory" loading="lazy" decoding="async"></div><div class="project-info"><span class="project-role-text" data-en="Design Review &amp; Authority Compliance" data-ar="مراجعة التصميم والامتثال لمتطلبات الهيئة">Design Review &amp; Authority Compliance</span><h3 class="project-title" data-en="Saudi Coffee Company Factory" data-ar="مصنع شركة القهوة السعودية">Saudi Coffee Company Factory</h3><p class="project-summary" data-en="Coffee factory development. Personal scope: design review, verification against Royal Commission requirements, and coordination of project submissions through its review and approval process. The project board identifies safety drawings as the documented scope." data-ar="مشروع مصنع للقهوة. نطاق المشاركة: مراجعة التصميم، والتحقق من الامتثال لاشتراطات الهيئة الملكية، ومتابعة تقديم المشروع ومراجعته وإجراءات اعتماده لديها. وتحدد لوحة المشروع مخططات الأمن والسلامة ضمن النطاق الموثق.">Coffee factory development. Personal scope: design review, verification against Royal Commission requirements, and coordination of project submissions through its review and approval process. The project board identifies safety drawings as the documented scope.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong class="spec-value" data-en="Food Manufacturing" data-ar="تصنيع الأغذية">Food Manufacturing</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong class="spec-value" data-en="Design Review &amp; Authority Compliance" data-ar="مراجعة التصميم والامتثال لمتطلبات الهيئة">Design Review &amp; Authority Compliance</strong></div></div></div></article>
+<article class="project-card" data-project-id="red-sea-marine-ship-repair" data-category="masterplan" data-region="ksa" tabindex="0" role="button" aria-label="View Red Sea Marine — Ship Repair Yard project details" onclick="openProjectGallery(28)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(28);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/portfolio-source-royal-commission/red-sea-marine-ship-repair.webp" alt="Red Sea Marine — Ship Repair Yard" loading="lazy" decoding="async"></div><div class="project-info"><span class="project-role-text" data-en="Design Review &amp; Authority Compliance" data-ar="مراجعة التصميم والامتثال لمتطلبات الهيئة">Design Review &amp; Authority Compliance</span><h3 class="project-title" data-en="Red Sea Marine — Ship Repair Yard" data-ar="ريد سي مارين — حوض إصلاح السفن">Red Sea Marine — Ship Repair Yard</h3><p class="project-summary" data-en="Ship repair yard in Jazan incorporating workshops, administration and marine facilities. Personal scope: design review, verification against Royal Commission requirements, and coordination of project review and approval procedures." data-ar="حوض لإصلاح السفن في جازان يضم ورشًا ومباني إدارية ومرافق بحرية. نطاق المشاركة: مراجعة التصميم، والتحقق من الامتثال لاشتراطات الهيئة الملكية، ومتابعة إجراءات مراجعة المشروع واعتماده لديها.">Ship repair yard in Jazan incorporating workshops, administration and marine facilities. Personal scope: design review, verification against Royal Commission requirements, and coordination of project review and approval procedures.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong class="spec-value" data-en="Marine &amp; Industrial" data-ar="بحري وصناعي">Marine &amp; Industrial</strong></div><div class="spec-block"><span class="spec-label" data-en="Role" data-ar="الدور">Role</span><strong class="spec-value" data-en="Design Review &amp; Authority Compliance" data-ar="مراجعة التصميم والامتثال لمتطلبات الهيئة">Design Review &amp; Authority Compliance</strong></div></div></div></article>
+<article class="project-card" data-project-id="tuhama-coast" data-category="commercial" data-region="ksa" tabindex="0" role="button" aria-label="View Tuhama Coast — Applied Design project details" onclick="openProjectGallery(29)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(29);}"><div class="project-media"><span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span><img src="assets/web/behance-galleries/tuhama-night-01.webp" alt="Tuhama Coast — Applied Design" loading="lazy" decoding="async"></div><div class="project-info"><span class="project-role-text" data-en="Architectural Design, Coordination &amp; Visualization" data-ar="تصميم معماري وتنسيق وإظهار">Architectural Design, Coordination &amp; Visualization</span><h3 class="project-title" data-en="Tuhama Coast — Applied Design" data-ar="ساحل تهامة — تطبيقات الهوية العمرانية">Tuhama Coast — Applied Design</h3><p class="project-summary" data-en="Architectural design exploring Tuhama Coast local character through building masses, openings, materials and facade details. Presented as a separate scope from the Daghriri Park site and landscape work." data-ar="تطبيق الطابع المحلي لساحل تهامة في الكتل المعمارية والفتحات والمواد وتفاصيل الواجهات، ضمن نطاق مستقل عن أعمال تخطيط الموقع واللاندسكيب لحديقة الدغريري.">Architectural design exploring Tuhama Coast local character through building masses, openings, materials and facade details. Presented as a separate scope from the Daghriri Park site and landscape work.</p><div class="project-specs"><div class="spec-block"><span class="spec-label" data-en="Typology" data-ar="نوع المشروع">Typology</span><strong class="spec-value" data-en="Contextual Architecture" data-ar="عمارة تعكس الطابع المحلي">Contextual Architecture</strong></div><div class="spec-block"><span class="spec-label" data-en="Scope" data-ar="النطاق">Scope</span><strong class="spec-value" data-en="Architectural Character &amp; Facades" data-ar="الطابع المعماري والواجهات">Architectural Character &amp; Facades</strong></div></div></div></article>
 <article class="project-card" data-category="commercial" data-region="ksa"  data-featured="true" tabindex="0" role="button" aria-label="View Jeddah Hospital project details" onclick="openProjectGallery(16)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(16);}">
               <div class="project-media">
                 <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/jeddah_hospital_cover.webp" alt="Jeddah Hospital" loading="lazy">
+                <img src="assets/web/jeddah_hospital_cover.webp" alt="Jeddah Hospital" loading="lazy" decoding="async">
               </div>
               <div class="project-info">
                 <span class="project-role-text" data-en="Lead Healthcare Consultant Architect" data-ar="استشاري معماري رئيسي للمشاريع الطبية">Lead Healthcare Consultant Architect</span>
@@ -6138,6 +6191,7 @@ html[dir="rtl"] .lang-toggle {
       
       
       <p id="modalDesc" class="modal-desc-text"></p>
+      <div id="modalCaseBrief" class="exec-brief-grid" hidden></div>
       <div id="modalProjectDetails"></div>
 
       <!-- Detailed Project Specifications Grid -->
@@ -8173,6 +8227,122 @@ function toggleProjectVideo() {
   button.setAttribute('aria-expanded', 'true');
 }
 
+
+    const EXECUTIVE_CASE_BRIEFS = {
+      23: {
+        challengeEn: "Coordinating a 302,473 m² multi-typology waterfront masterplan (retail, residences, hotel & resort) under strict municipal & coastal permitting frameworks.",
+        actionEn: "Led architectural design review, multidisciplinary BIM/engineering coordination, and Balady/SBC regulatory alignment across consultant deliverables.",
+        outcomeEn: "Achieved coordinated, permit-ready architectural packages aligned with developer phasing and commercial viability.",
+        challengeAr: "تنسيق مخطط عام لواجهة بحرية بمساحة 302,473 م² متعددة الاستخدامات (تجاري، سكني، فندقي ومنتجع) وفق اشتراطات بلدية وساحلية دقيقة.",
+        actionAr: "قيادة المراجعة المعمارية والتنسيق متعدد التخصصات (BIM/هندسي) ومطابقة مخرجات الاستشاريين مع اشتراطات بلدي وكود البناء السعودي.",
+        outcomeAr: "اعتماد حزم معمارية متكاملة وجاهزة للتراخيص متوافقة مع مراحل التطوير والجدوى الاستثمارية."
+      },
+      7: {
+        challengeEn: "Delivering an 85,000 m² dual high-rise landmark (135m / ~32 levels) requiring strict vertical-core efficiency, SBC 201 & NFPA 101 life-safety compliance.",
+        actionEn: "Directed architectural design development, structural/MEP core coordination, and code-compliance verification across tower and podium zones.",
+        outcomeEn: "Produced buildable, code-compliant tower layouts optimizing net-to-gross efficiency and high-rise egress safety.",
+        challengeAr: "تطوير معلم عمراني مزدوج بمساحة 85,000 م² وارتفاع 135 متراً (~32 طابقاً) يتطلب كفاءة عالية للقلب الإنشائي ومطابقة صارمة لكود SBC 201 وNFPA 101.",
+        actionAr: "قيادة تطوير التصميم المعماري وتنسيق القلب الإنشائي والكهروميكانيكي ومراجعة اشتراطات السلامة للأبراج والبوديوم.",
+        outcomeAr: "مخططات تنفيذية قابلة للبناء تحقق أعلى كفاءة للاستغلال المساحي وسلامة مسارات الهروب."
+      },
+      0: {
+        challengeEn: "Masterplanning a 30-feddan (~126,000 m²) residential community balancing ~740 units (600 apartments + 140 townhouses) with 80% open space & riverways.",
+        actionEn: "Led architectural massing, sloped-terrain residential integration, clubhouse & retail hub layout, and 4K architectural visualization direction.",
+        outcomeEn: "Delivered a cohesive, market-ready residential masterplan maximizing green views and pedestrian-first living.",
+        challengeAr: "تخطيط مجتمع سكني متكامل على مساحة 30 فداناً (~126,000 م²) يوازن بين ~740 وحدة (600 شقة + 140 تاون هاوس) و80% مساحات خضراء وممرات مائية.",
+        actionAr: "قيادة التشكيل الكتلي للمشروع ودمج العمارة المدرجة مع الكلوب هاوس والمول التجاري والإشراف على الإخراج السينمائي 4K.",
+        outcomeAr: "مخطط سكني متكامل جاهز للتسويق والتنفيذ يعظّم الإطلالات الخضراء وجودة الحياة."
+      },
+      1: {
+        challengeEn: "Delivering an 18,600 m² 4-story commercial & business complex (85 units) requiring multi-tenant flexibility alongside Balady & Civil Defense approvals.",
+        actionEn: "Served as Lead Architectural Consultant overseeing facade optimization, MEP coordination, executive floorplans, and As-Built/Shop Drawing handover.",
+        outcomeEn: "Achieved first-pass municipal & Civil Defense licensing with complete handover into live operation.",
+        challengeAr: "تسليم مجمع تجاري ومكتبي بمساحة 18,600 م² (4 طوابق / 85 وحدة) بمرونة عالية للمستأجرين مع متطلبات تراخيص بلدي والدفاع المدني.",
+        actionAr: "قيادة الاستشارات المعمارية وتطوير الواجهات الزجاجية والتنسيق الكهروميكانيكي واعتماد المخططات التنفيذية وإجراءات التسليم.",
+        outcomeAr: "الحصول على تراخيص بلدي والدفاع المدني من أول تقديم وتسليم المشروع للتشغيل الفعلي بنجاح."
+      },
+      6: {
+        challengeEn: "Transforming a 3.2 km / 68,000 m² coastal promenade into an active public waterfront with aerodynamic shading canopies and resilient urban plazas.",
+        actionEn: "Directed waterfront architectural detailing, pedestrian/vehicular flow separation, and coordination of shaded coastal structures.",
+        outcomeEn: "Executed and opened as a flagship public coastal destination in Jazan.",
+        challengeAr: "تطوير واجهة بحرية بطول 3.2 كيلومتر ومساحة 68,000 م² إلى وجهة عامة نابضة بالحياة بمظلات انسيابية وساحات عمرانية مستدامة.",
+        actionAr: "الإشراف على التفاصيل المعمارية للواجهة وفصل حركة المشاة وتنسيق المنشآت المظللة الساحلية.",
+        outcomeAr: "تنفيذ المشروع وافتتاحه وتشغيله كإحدى أبرز الوجهات الساحلية في جازان."
+      },
+      16: {
+        challengeEn: "Planning a 42,000 m² 220-bed specialized hospital requiring strict FGI infection-control separation, medical gases, and SBC 801 / NFPA 101 compliance.",
+        actionEn: "Led architectural consultancy for clinical zoning, clean/dirty circulation separation, specialized HVAC/MEP coordination, and MOH/Balady approvals.",
+        outcomeEn: "Delivered fully compliant clinical layouts meeting Ministry of Health, Balady, and Civil Defense technical standards.",
+        challengeAr: "تصميم وتطوير صرح طبي متخصص بسعة 220 سريراً ومساحة 42,000 م² وفق معايير مكافحة العدوى FGI وفصل المسارات وكود SBC 801 وNFPA 101.",
+        actionAr: "قيادة الاستشارات المعمارية لتوزيع الأقسام الطبية وفصل المسارات النظيفة والتنسيق مع أنظمة التكييف والغازات الطبية واعتمادات وزارة الصحة.",
+        outcomeAr: "مخططات طبية مطابقة بالكامل لاشتراطات وزارة الصحة وبلدي والدفاع المدني."
+      }
+    };
+
+    function renderExecutiveBrief(idx, isAr) {
+      const box = document.getElementById('modalCaseBrief');
+      if (!box) return;
+      const brief = EXECUTIVE_CASE_BRIEFS[idx];
+      if (!brief) {
+        box.hidden = true;
+        box.replaceChildren();
+        return;
+      }
+      const items = [
+        { label: isAr ? 'التحدي الهندسي' : 'Challenge', text: isAr ? brief.challengeAr : brief.challengeEn },
+        { label: isAr ? 'الدور والقرار القيادي' : 'Leadership & BIM/PMC Action', text: isAr ? brief.actionAr : brief.actionEn },
+        { label: isAr ? 'الأثر والنتيجة' : 'Outcome', text: isAr ? brief.outcomeAr : brief.outcomeEn }
+      ];
+      box.replaceChildren();
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'exec-brief-card';
+        const lbl = document.createElement('span');
+        lbl.className = 'exec-brief-label';
+        lbl.textContent = item.label;
+        const pEl = document.createElement('p');
+        pEl.className = 'exec-brief-text';
+        pEl.textContent = item.text;
+        card.append(lbl, pEl);
+        box.appendChild(card);
+      });
+      box.hidden = false;
+    }
+
+    // Lightweight, privacy-safe engagement tracker (UTM + key conversions, zero 3rd-party bloat)
+    window.portfolioTrack = function(eventName, meta) {
+      try {
+        const payload = Object.assign({
+          event: eventName,
+          ts: new Date().toISOString(),
+          lang: document.documentElement.lang || 'en'
+        }, meta || {});
+        if (window.posthog && typeof window.posthog.capture === 'function') window.posthog.capture(eventName, payload);
+        if (typeof window.gtag === 'function') window.gtag('event', eventName, payload);
+        if (typeof window.plausible === 'function') window.plausible(eventName, { props: payload });
+        const log = JSON.parse(localStorage.getItem('ao_portfolio_events') || '[]');
+        log.push(payload);
+        localStorage.setItem('ao_portfolio_events', JSON.stringify(log.slice(-50)));
+      } catch (_) {}
+    };
+    (function initPortfolioTracking() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const utm = params.get('utm_source');
+        if (utm) window.portfolioTrack('visit_utm', { utm_source: utm, utm_medium: params.get('utm_medium') || '' });
+        document.addEventListener('click', function(e) {
+          const a = e.target.closest('a[href]');
+          if (!a) return;
+          const href = a.getAttribute('href') || '';
+          if (href.includes('Resume.pdf')) window.portfolioTrack('resume_download', { label: a.textContent.trim() });
+          else if (href.includes('linkedin.com')) window.portfolioTrack('outbound_linkedin');
+          else if (href.includes('behance.net')) window.portfolioTrack('outbound_behance');
+          else if (href.includes('wa.me')) window.portfolioTrack('contact_whatsapp');
+          else if (href.startsWith('mailto:')) window.portfolioTrack('contact_email');
+        }, { passive: true });
+      } catch (_) {}
+    })();
+
     function openProjectGallery(idx) {
       if (!projectsData[idx]) return;
       if (!modal.classList.contains('active')) {
@@ -8192,6 +8362,8 @@ function toggleProjectVideo() {
       modalTitle.textContent = isAr ? p.titleAr : p.titleEn;
       modalMeta.textContent = [isAr ? p.regionNameAr : p.regionNameEn, isAr ? p.roleAr : p.roleEn].filter(Boolean).join(' • ');
       modalDesc.textContent = isAr ? p.descAr : p.descEn;
+      renderExecutiveBrief(idx, isAr);
+      if (window.portfolioTrack) window.portfolioTrack('project_open', { idx: idx, title: p.titleEn });
       const detailBox = document.getElementById('modalProjectDetails');
       detailBox.replaceChildren();
       (p.detailSections || []).forEach(section => {

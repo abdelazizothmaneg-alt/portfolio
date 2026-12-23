@@ -759,3 +759,17 @@ Fixed `.project-card:first-child` override in `index.html` and `index-demo.html`
    - Visually verified corner diagonals on Desktop (1440px) and Mobile (430px).
 2. **Architectural Micro-Interactions Prototype (`index-demo.html` only)**:
    - Added **Text Roll on Hover** (nav & hero links, synced with EN/AR switching), **Subtle Magnetic Button** (±5px max), **Hover Image Reveal** on Career History project chips, and **Calm Reveal Footer**.
+
+
+## 2026-12-24 — Promote Architectural Micro-Interactions & View Transitions to Production index.html
+Promoted the approved prototype (`index-demo.html`) to live `index.html` (restoring `index, follow` for SEO) across `PORTFOLIO` and `PORTFOLIO_DEPLOY`:
+- Pure neutral architectural carbon monochrome (`#0A0A0B` / `#121214` / `#FFFFFF`, zero blue cast)
+- Native View Transitions API on EN/AR language switch
+- Smooth modal & gallery image glide
+- Desktop specular sheen + calm staggered scroll reveal
+- Text Roll on Hover (nav & hero links, synced with EN/AR switching)
+- Subtle Magnetic Button (±5px max) on `Selected Projects` & `Resume ↓`
+- Hover Image Reveal on Career History project links
+- Calm Reveal Footer
+- Concentric Border Radius System via CSS custom properties + `calc()` + `max()`
+- Verified 0 JS syntax errors and 100% SHA-256 parity.

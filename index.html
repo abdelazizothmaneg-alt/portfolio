@@ -5358,6 +5358,222 @@ html[dir="rtl"] .lang-toggle {
 
 
     /* ============================================================
+       MOTION & VIEW TRANSITIONS PROTOTYPE (Transitions.dev + MotionSites + UIArc)
+       Zero external libraries — 60 FPS GPU-composited
+       ============================================================ */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 320ms;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    ::view-transition-old(root) {
+      animation-name: aoFadeOut;
+    }
+    ::view-transition-new(root) {
+      animation-name: aoFadeIn;
+    }
+    @keyframes aoFadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to   { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes aoFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Smooth Modal & Gallery Image Glide */
+    #projectModal {
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #projectModal .modal-box {
+      transform: translateY(16px) scale(0.985);
+      opacity: 0;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #projectModal.active .modal-box {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    #modalImg.ao-img-swap {
+      animation: aoImgGlide 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes aoImgGlide {
+      from { opacity: 0.35; transform: scale(0.992); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Whisper-quiet architectural specular sheen (desktop fine pointer only) */
+    @media (hover: hover) and (pointer: fine) {
+      .project-card::before,
+      .capability-card::before,
+      .inquiry-tile::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        background: radial-gradient(
+          440px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.02) 38%,
+          transparent 68%
+        );
+      }
+      .project-card:hover::before,
+      .capability-card:hover::before,
+      .inquiry-tile:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* Calm staggered card entrance */
+    .ao-stagger-ready {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .ao-stagger-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 560ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+      transition-delay: var(--ao-delay, 0ms) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root),
+      ::view-transition-new(root),
+      #modalImg.ao-img-swap {
+        animation: none !important;
+      }
+      .ao-stagger-ready,
+      .ao-stagger-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+
+    /* ============================================================
+       ARCHITECTURAL MICRO-INTERACTIONS PROTOTYPE
+       1. Text Roll on Hover  2. Subtle Magnetic CTA  3. Career Hover Image Reveal  4. Reveal Footer
+       ============================================================ */
+    /* 1. Text Roll on Hover */
+    .ao-roll {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      line-height: 1.25;
+    }
+    .ao-roll-in,
+    .ao-roll-clone {
+      display: block;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .ao-roll-clone {
+      position: absolute;
+      inset-inline-start: 0;
+      top: 100%;
+      width: 100%;
+      color: #FFFFFF;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      a:hover > .ao-roll .ao-roll-in,
+      a:focus-visible > .ao-roll .ao-roll-in {
+        transform: translateY(-100%);
+      }
+      a:hover > .ao-roll .ao-roll-clone,
+      a:focus-visible > .ao-roll .ao-roll-clone {
+        transform: translateY(-100%);
+      }
+    }
+
+    /* 2. Subtle Magnetic Button */
+    .ao-magnetic {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 240ms ease,
+                  border-color 240ms ease,
+                  box-shadow 260ms ease !important;
+      will-change: transform;
+    }
+
+    /* 3. Floating Hover Image Reveal (Career History project chips) */
+    #aoHoverPreview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 248px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(18, 18, 20, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      pointer-events: none;
+      z-index: 1500;
+      opacity: 0;
+      transform: translate3d(-9999px, -9999px, 0) scale(0.94);
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    #aoHoverPreview.visible {
+      opacity: 1;
+    }
+    #aoHoverPreview img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: #0A0A0B;
+    }
+    #aoHoverPreview .ao-hp-cap {
+      margin-top: 7px;
+      padding: 0 4px 2px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #F5F5F7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 4. Calm Reveal Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 11, 0) 0%,
+        rgba(14, 14, 16, 0.55) 35%,
+        rgba(18, 18, 20, 0.92) 100%
+      ) !important;
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    footer.ao-footer-hidden {
+      opacity: 0.25;
+      transform: translateY(18px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ao-roll-in, .ao-roll-clone, .ao-magnetic, #aoHoverPreview, footer {
+        transition: none !important;
+        transform: none !important;
+      }
+      #aoHoverPreview { display: none !important; }
+    }
+
+
+    /* ============================================================
        CONCENTRIC BORDER RADIUS SYSTEM (CSS Custom Properties + calc/max)
        Formula: inner = max(0px, max(outer / 2, outer - border - gap))
        ============================================================ */
@@ -8100,10 +8316,19 @@ html[dir="rtl"] .lang-toggle {
 
     let currentLang = 'en';
 
+    function aoRunTransition(updateFn) {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced && typeof document.startViewTransition === 'function') {
+        document.startViewTransition(updateFn);
+      } else {
+        updateFn();
+      }
+    }
+
     function toggleLanguage() {
       currentLang = (currentLang === 'en') ? 'ar' : 'en';
       localStorage.setItem('preferredLang', currentLang);
-      applyLanguage(currentLang);
+      aoRunTransition(() => applyLanguage(currentLang));
     }
 
         function applyLanguage(lang) {
@@ -9184,6 +9409,9 @@ function selectModalImage(index) {
   currentImgIdx = Math.max(0, Math.min(index, project.images.length - 1));
   modalImg.classList.remove('zoomed');
   modalImg.style.transform = 'scale(1)';
+  modalImg.classList.remove('ao-img-swap');
+  void modalImg.offsetWidth;
+  modalImg.classList.add('ao-img-swap');
   modalImg.src = project.images[currentImgIdx];
   modalImg.alt = (currentLang === 'ar' ? project.titleAr : project.titleEn) + ' — ' + (currentImgIdx + 1);
   document.getElementById('galleryError').hidden = true;
@@ -9230,6 +9458,170 @@ modal.addEventListener('keydown', e => {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
+
+(function initMotionPrototype() {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  // 1. Pointer-reactive specular sheen (desktop fine pointer only, rAF-throttled)
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let rafId = 0;
+    let activeCard = null;
+    let px = 0, py = 0;
+    document.addEventListener('pointermove', function(e) {
+      const card = e.target.closest('.project-card, .capability-card, .inquiry-tile');
+      if (!card) return;
+      activeCard = card;
+      px = e.clientX;
+      py = e.clientY;
+      if (!rafId) {
+        rafId = requestAnimationFrame(function() {
+          rafId = 0;
+          if (!activeCard) return;
+          const r = activeCard.getBoundingClientRect();
+          activeCard.style.setProperty('--mx', (px - r.left) + 'px');
+          activeCard.style.setProperty('--my', (py - r.top) + 'px');
+        });
+      }
+    }, { passive: true });
+  }
+
+  // 2. Calm architectural staggered reveal on scroll
+  if ('IntersectionObserver' in window) {
+    const groups = document.querySelectorAll('.capabilities-grid, .featured-projects, .projects-grid, .credentials-grid, .inquiry-grid');
+    const io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ao-stagger-visible');
+          entry.target.classList.remove('ao-stagger-ready');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    groups.forEach(function(group) {
+      Array.from(group.children).forEach(function(el, i) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          el.style.setProperty('--ao-delay', Math.min((i % 4) * 55, 180) + 'ms');
+          el.classList.add('ao-stagger-ready');
+          io.observe(el);
+        }
+      });
+    });
+  }
+})();
+
+
+(function initArchitecturalMicroInteractions() {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1. Text Roll on Hover (syncs cleanly after language switches)
+  function syncTextRolls() {
+    document.querySelectorAll('.nav-links a, .hero-actions .btn-text').forEach(function(el) {
+      const label = el.querySelector('.ao-roll-in')
+        ? el.querySelector('.ao-roll-in').textContent
+        : el.textContent.trim();
+      if (!label) return;
+      el.innerHTML = '<span class="ao-roll"><span class="ao-roll-in"></span><span class="ao-roll-clone" aria-hidden="true"></span></span>';
+      el.querySelector('.ao-roll-in').textContent = label;
+      el.querySelector('.ao-roll-clone').textContent = label;
+    });
+  }
+  syncTextRolls();
+  // Re-sync roll clones right after applyLanguage updates textContent
+  if (typeof applyLanguage === 'function') {
+    const _origApplyLang = applyLanguage;
+    window.applyLanguage = function(lang) {
+      _origApplyLang(lang);
+      syncTextRolls();
+    };
+  }
+
+  if (reduced) return;
+
+  // 2. Subtle Magnetic Button (max ±5px pull on desktop fine pointer)
+  if (finePointer) {
+    document.querySelectorAll('.hero-actions .btn-solid, .nav-cta').forEach(function(btn) {
+      btn.classList.add('ao-magnetic');
+      let raf = 0;
+      btn.addEventListener('pointermove', function(e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function() {
+          raf = 0;
+          const r = btn.getBoundingClientRect();
+          const dx = Math.max(-5, Math.min(5, ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 5));
+          const dy = Math.max(-4, Math.min(4, ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 4));
+          btn.style.transform = 'translate3d(' + dx.toFixed(2) + 'px, ' + dy.toFixed(2) + 'px, 0)';
+        });
+      }, { passive: true });
+      btn.addEventListener('pointerleave', function() {
+        btn.style.transform = '';
+      }, { passive: true });
+    });
+  }
+
+  // 3. Hover Image Reveal for Career History project links
+  if (finePointer && typeof projectsData !== 'undefined') {
+    const preview = document.createElement('div');
+    preview.id = 'aoHoverPreview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = '<img src="" alt=""><div class="ao-hp-cap"></div>';
+    document.body.appendChild(preview);
+    const pImg = preview.querySelector('img');
+    const pCap = preview.querySelector('.ao-hp-cap');
+    let activeBtn = null;
+
+    function posPreview(x, y) {
+      const w = 248, h = 185;
+      const left = Math.min(window.innerWidth - w - 16, Math.max(16, x + 18));
+      const top = (y - h - 18 > 16) ? (y - h - 18) : Math.min(window.innerHeight - h - 16, y + 20);
+      preview.style.transform = 'translate3d(' + left.toFixed(0) + 'px, ' + top.toFixed(0) + 'px, 0) scale(1)';
+    }
+
+    document.querySelectorAll('.timeline-evidence-link').forEach(function(btn) {
+      const m = (btn.getAttribute('onclick') || '').match(/openProjectGallery\((\d+)\)/);
+      if (!m) return;
+      const idx = parseInt(m[1], 10);
+      const proj = projectsData[idx];
+      if (!proj || !proj.images || !proj.images.length) return;
+
+      btn.addEventListener('pointerenter', function(e) {
+        activeBtn = btn;
+        pImg.src = proj.images[0];
+        pCap.textContent = (document.documentElement.lang === 'ar') ? (proj.titleAr || proj.titleEn) : proj.titleEn;
+        posPreview(e.clientX, e.clientY);
+        preview.classList.add('visible');
+      });
+      btn.addEventListener('pointermove', function(e) {
+        if (activeBtn === btn) posPreview(e.clientX, e.clientY);
+      }, { passive: true });
+      btn.addEventListener('pointerleave', function() {
+        if (activeBtn === btn) {
+          activeBtn = null;
+          preview.classList.remove('visible');
+        }
+      });
+    });
+  }
+
+  // 4. Calm Reveal Footer
+  const footer = document.querySelector('footer');
+  if (footer && 'IntersectionObserver' in window) {
+    footer.classList.add('ao-footer-hidden');
+    const fio = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          footer.classList.remove('ao-footer-hidden');
+          fio.unobserve(footer);
+        }
+      });
+    }, { threshold: 0.1 });
+    fio.observe(footer);
+  }
+})();
+
 </script>
 </body>
 </html>

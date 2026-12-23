@@ -5635,6 +5635,71 @@ html[dir="rtl"] .lang-toggle {
       border-radius: max(0px, max(calc(var(--r-outer) / 2), calc(var(--r-outer) - var(--r-border) - var(--r-gap)))) !important;
     }
 
+
+    /* Crisp Monograph Portrait Caption Alignment */
+    .frame-caption {
+      align-items: flex-end !important;
+      gap: 12px !important;
+    }
+    .frame-caption .hero-location-stack {
+      min-width: 0;
+      line-height: 1.45 !important;
+    }
+    .frame-caption [data-i18n="heroCaptionName"] {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      text-align: end !important;
+    }
+    @media (max-width: 600px) {
+      .frame-caption {
+        font-size: 10px !important;
+        gap: 10px !important;
+        padding: 0 2px !important;
+      }
+    }
+
+    /* Architectural Line Draw under Section Headings */
+    .section-heading {
+      position: relative;
+      padding-bottom: 14px;
+    }
+    .section-heading::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: 0;
+      width: min(100%, 240px);
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.16) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    html[dir="rtl"] .section-heading::after {
+      background: linear-gradient(
+        to left,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.16) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform-origin: right center;
+    }
+    .section-heading.ao-line-drawn::after {
+      transform: scaleX(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .section-heading::after {
+        transform: scaleX(1) !important;
+        transition: none !important;
+      }
+    }
+
   </style>
   <meta property="og:url" content="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta property="og:site_name" content="Abdelaziz Osman">
@@ -9620,6 +9685,26 @@ modal.addEventListener('keydown', e => {
     }, { threshold: 0.1 });
     fio.observe(footer);
   }
+})();
+
+
+(function initArchitecturalLineDraw() {
+  const headings = document.querySelectorAll('.section-heading');
+  if (!headings.length) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) {
+    headings.forEach(function(h) { h.classList.add('ao-line-drawn'); });
+    return;
+  }
+  const lio = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('ao-line-drawn');
+        lio.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '0px 0px -20px 0px' });
+  headings.forEach(function(h) { lio.observe(h); });
 })();
 
 </script>

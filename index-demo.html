@@ -5103,6 +5103,8 @@ html[dir="rtl"] .lang-toggle {
        16-Point Design Engineering System + Executive Case Briefs
        ============================================================ */
     :root {
+      /* Same-hue obsidian-indigo neutral scale (Hex fallbacks) */
+      --hue: 262;
       --craft-bg: #090A0F;
       --craft-surface: #10121A;
       --craft-surface-elevated: #161823;
@@ -5114,6 +5116,21 @@ html[dir="rtl"] .lang-toggle {
       --craft-shadow-md: 0 18px 42px rgba(4, 5, 14, 0.58), inset 0 1px 0 rgba(226, 232, 255, 0.07);
       --craft-shadow-lg: 0 28px 64px rgba(3, 4, 12, 0.68), inset 0 1px 0 rgba(226, 232, 255, 0.09);
       --craft-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @supports (color: oklch(0% 0 0)) {
+      :root {
+        /* Perceptually uniform single-Hue OKLCH ramp (change --hue to retheme entire site) */
+        --craft-bg: oklch(14% 0.014 var(--hue));
+        --craft-surface: oklch(18% 0.018 var(--hue));
+        --craft-surface-elevated: oklch(21.5% 0.022 var(--hue));
+        --craft-border: oklch(88% 0.028 var(--hue) / 0.10);
+        --craft-border-hover: oklch(88% 0.036 var(--hue) / 0.24);
+        --craft-text: oklch(97% 0.008 var(--hue));
+        --craft-text-muted: oklch(71% 0.024 var(--hue));
+        --craft-shadow-sm: 0 6px 20px oklch(8% 0.022 var(--hue) / 0.48), inset 0 1px 0 oklch(92% 0.022 var(--hue) / 0.06);
+        --craft-shadow-md: 0 18px 42px oklch(7% 0.024 var(--hue) / 0.60), inset 0 1px 0 oklch(92% 0.022 var(--hue) / 0.07);
+        --craft-shadow-lg: 0 28px 64px oklch(6% 0.026 var(--hue) / 0.70), inset 0 1px 0 oklch(92% 0.026 var(--hue) / 0.09);
+      }
     }
 
     html, body, main {

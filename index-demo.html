@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Abdelaziz Osman</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Lead Architect & PMC Architect with 12+ years of experience across Saudi Arabia and Egypt. PMP®, LEED® Green Associate™, Saudi Council of Engineers Accredited.">
+  <meta name="description" content="Abdelaziz Osman — Architect Team Leader · BIM · PMC with 12+ years across Saudi Arabia & Egypt. PMP®, LEED® GA, SCE Professional Architect.">
+  <meta name="theme-color" content="#090A0F">
+  <link rel="canonical" href="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta name="author" content="Abdelaziz Osman">
   <link rel="icon" type="image/jpeg" href="assets/web/profile.jpg">
 
   <!-- Open Graph / WhatsApp / LinkedIn -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Abdelaziz Osman">
-  <meta property="og:description" content="Lead Architect &amp; PMC Architect (PMP® • LEED® GA). 12+ years delivering landmark commercial hubs, master communities, and strategic projects in Saudi Arabia.">
+  <meta property="og:description" content="Architect Team Leader · BIM · PMC (PMP® • LEED® GA • SCE). 12+ years delivering 350,000+ m² across Saudi Arabia &amp; Egypt.">
   <meta property="og:image" content="https://abdelazizothmaneg-alt.github.io/portfolio/assets/web/og-abdelaziz-osman-approved.png">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Abdelaziz Osman">
-  <meta name="twitter:description" content="Lead Architect &amp; PMC Architect (PMP® • LEED® GA). 12+ years delivering landmark developments in Saudi Arabia.">
+  <meta name="twitter:description" content="Architect Team Leader · BIM · PMC (PMP® • LEED® GA • SCE). 12+ years delivering 350,000+ m² across Saudi Arabia &amp; Egypt.">
   <meta name="twitter:image" content="https://abdelazizothmaneg-alt.github.io/portfolio/assets/web/og-abdelaziz-osman-approved.png">
   <style>
 
@@ -1329,7 +1331,7 @@
       border-radius: 8px;
       max-width: 960px;
       width: 100%;
-      max-height: 94vh;
+      max-height: 94svh;
       overflow-y: auto;
       position: relative;
       padding: 36px;
@@ -1489,7 +1491,7 @@
       top: 0; left: 0;
       height: 2.5px;
       width: 0%;
-      background: linear-gradient(90deg, #FFFFFF 0%, #86868B 50%, #FFFFFF 100%);
+      background: linear-gradient(90deg, rgba(226,230,255,0.95) 0%, rgba(180,186,214,0.85) 18%, rgba(134,138,162,0.72) 50%, rgba(180,186,214,0.85) 82%, rgba(226,230,255,0.95) 100%);
       z-index: 9999;
       transition: width 0.08s ease-out;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -1627,7 +1629,7 @@
       font-size: 13.5px;
       resize: none;
       margin-bottom: 14px;
-      outline: none;
+      outline: 2px solid transparent;
     }
     .feedback-textarea:focus {
       border-color: var(--accent);
@@ -2010,10 +2012,10 @@
     .hero-gradient-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(10,10,12,0.98) 0%, rgba(10,10,12,0.92) 50%, rgba(10,10,12,0.85) 100%);
+      background: linear-gradient(135deg, rgba(9,10,15,0.98) 0%, rgba(9,10,15,0.96) 22%, rgba(9,10,15,0.92) 48%, rgba(9,10,15,0.87) 75%, rgba(9,10,15,0.82) 100%);
     }
     html[dir="rtl"] .hero-gradient-overlay {
-      background: linear-gradient(225deg, rgba(10,10,12,0.98) 0%, rgba(10,10,12,0.92) 50%, rgba(10,10,12,0.85) 100%);
+      background: linear-gradient(225deg, rgba(9,10,15,0.98) 0%, rgba(9,10,15,0.96) 22%, rgba(9,10,15,0.92) 48%, rgba(9,10,15,0.87) 75%, rgba(9,10,15,0.82) 100%);
     }
     .hero-inner {
       position: relative;
@@ -4880,7 +4882,7 @@ main,
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100svh;
   z-index: 0;
   pointer-events: none;
   opacity: 1 !important;
@@ -5093,6 +5095,258 @@ html[dir="rtl"] .lang-toggle {
       #hero .hero-portrait-column { justify-content:center; }
     }
 
+
+    /* ============================================================
+       CRAFT & ANTI-VIBE-CODE POLISH LAYER (DEMO PREVIEW)
+       16-Point Production Design Engineering System
+       ============================================================ */
+    :root {
+      /* Same-hue obsidian-indigo neutral scale (Hue 232°) */
+      --craft-bg: #090A0F;
+      --craft-surface: #10121A;
+      --craft-surface-elevated: #161823;
+      --craft-border: rgba(214, 220, 255, 0.09);
+      --craft-border-hover: rgba(214, 220, 255, 0.22);
+      --craft-text: #F2F4FF;
+      --craft-text-muted: #9A9FB8;
+      --craft-shadow-sm: 0 6px 20px rgba(4, 5, 14, 0.45), inset 0 1px 0 rgba(226, 232, 255, 0.06);
+      --craft-shadow-md: 0 18px 42px rgba(4, 5, 14, 0.58), inset 0 1px 0 rgba(226, 232, 255, 0.07);
+      --craft-shadow-lg: 0 28px 64px rgba(3, 4, 12, 0.68), inset 0 1px 0 rgba(226, 232, 255, 0.09);
+      --craft-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 1. Never scroll sideways (clip preserves position: sticky) */
+    html, body, main {
+      overflow-x: clip !important;
+      max-width: 100% !important;
+    }
+    body {
+      background-color: var(--craft-bg) !important;
+      color: var(--craft-text) !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* 2. Same-hue surfaces + Hue-tinted shadows (no harsh pure-black shadows) */
+    .project-card,
+    .capability-card,
+    .cred-card,
+    .timeline-card,
+    .inquiry-tile,
+    .hero-portrait-frame {
+      background: var(--craft-surface) !important;
+      border-color: var(--craft-border) !important;
+      box-shadow: var(--craft-shadow-md) !important;
+      /* Fade overlapping things as one composited group */
+      isolation: isolate !important;
+      /* Keep animations >= 60fps via layout/style containment & GPU properties */
+      contain: layout style;
+      transition: transform 0.32s var(--craft-ease),
+                  border-color 0.28s var(--craft-ease),
+                  background-color 0.28s var(--craft-ease),
+                  box-shadow 0.32s var(--craft-ease),
+                  opacity 0.28s var(--craft-ease) !important;
+    }
+    .project-card:hover,
+    .capability-card:hover,
+    .inquiry-tile:hover {
+      background: var(--craft-surface-elevated) !important;
+      border-color: var(--craft-border-hover) !important;
+      box-shadow: var(--craft-shadow-lg) !important;
+    }
+
+    /* 3. Eased dark scrim over project media (multi-stop cubic ease, zero banding) */
+    .project-media {
+      isolation: isolate !important;
+      background: var(--craft-bg) !important;
+    }
+    .project-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(
+        to top,
+        rgba(9, 10, 15, 0.56) 0%,
+        rgba(9, 10, 15, 0.38) 14%,
+        rgba(9, 10, 15, 0.20) 30%,
+        rgba(9, 10, 15, 0.08) 48%,
+        rgba(9, 10, 15, 0.02) 68%,
+        rgba(9, 10, 15, 0) 100%
+      );
+    }
+    .project-media img {
+      transition: transform 0.55s var(--craft-ease) !important;
+      will-change: transform;
+    }
+
+    /* 4. Never let button text wrap */
+    .btn,
+    .nav-cta,
+    .lang-toggle,
+    .filter-btn,
+    .inquiry-social-btn,
+    .nav-links a,
+    .project-region-badge,
+    .timeline-evidence-link {
+      white-space: nowrap !important;
+      flex-shrink: 0;
+    }
+    @media (min-width: 601px) {
+      .hero-role-capsules .hero-role-pill,
+      .hero-credentials-bar span:not(.bar-sep) {
+        white-space: nowrap !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .container, .nav-container {
+        padding-inline: 16px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+      }
+      .nav-brand {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        overflow: hidden !important;
+      }
+      .brand-name {
+        font-size: 15px !important;
+      }
+      .brand-subtitle {
+        font-size: 10px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 100% !important;
+      }
+      .nav-controls {
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+      }
+      .lang-toggle, .nav-cta {
+        padding: 6px 10px !important;
+        font-size: 11.5px !important;
+      }
+      .hero-brand-block,
+      .hero-bio,
+      .hero-role-capsules,
+      .hero-credentials-bar {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+      }
+      .hero-name {
+        font-size: clamp(32px, 9.2vw, 44px) !important;
+        line-height: 1.08 !important;
+      }
+      .hero-role-capsules .hero-role-pill,
+      .hero-credentials-bar span:not(.bar-sep) {
+        display: inline-block !important;
+        white-space: normal !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        word-break: break-word;
+      }
+      .hero-actions {
+        gap: 12px !important;
+      }
+    }
+
+    /* 5. Slashed zeroes & tabular numerals for codes, numbers, dates, specs */
+    .hero-credentials-bar span:not(.bar-sep),
+    .hero-monograph-tag,
+    .spec-block strong,
+    .metric-item strong,
+    .cap-number,
+    .timeline-date,
+    .cred-id,
+    .inquiry-tile-value,
+    #galleryCount {
+      font-variant-numeric: slashed-zero tabular-nums !important;
+      font-feature-settings: "zero" 1, "tnum" 1 !important;
+    }
+
+    /* 6. Hang quote marks outside the text + no thin fonts on small text */
+    p, blockquote, .hero-bio, .section-lead, .project-summary {
+      hanging-punctuation: first allow-end last;
+      font-weight: 400;
+    }
+    .hero-monograph-tag,
+    .hero-geography,
+    .spec-label,
+    .project-role-text,
+    .brand-subtitle,
+    .frame-caption,
+    .inquiry-tile-label {
+      font-weight: 500 !important;
+    }
+
+    /* 7. Highlights stick out past the text optically (no shift to text alignment) */
+    .nav-links a[aria-current="location"] {
+      background: rgba(214, 220, 255, 0.09);
+      padding-inline: 0.55em;
+      margin-inline: -0.55em;
+      padding-block: 0.28em;
+      border-radius: 6px;
+      text-decoration: none !important;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .spec-block {
+      background: rgba(214, 220, 255, 0.04) !important;
+      border-color: rgba(214, 220, 255, 0.10) !important;
+    }
+
+    /* 8. Never remove focus ring — crisp high-contrast keyboard focus */
+    a:focus-visible,
+    button:focus-visible,
+    [role="button"]:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 2px solid #E2E6FF !important;
+      outline-offset: 3px !important;
+    }
+
+    /* 9. Fewer alignment lines — align section leads & hero text strictly to left/right rail */
+    .section-lead,
+    .hero-bio {
+      max-width: 64ch !important;
+    }
+    .hero-actions {
+      gap: 14px !important;
+    }
+    .hero-actions .btn-solid {
+      box-shadow: 0 10px 28px rgba(4, 5, 14, 0.50), 0 0 0 1px rgba(226, 232, 255, 0.16) !important;
+      transition: transform 0.24s var(--craft-ease), background-color 0.24s var(--craft-ease), box-shadow 0.24s var(--craft-ease) !important;
+    }
+    .hero-actions .btn-solid:hover {
+      transform: translateY(-1px) !important;
+    }
+
+    /* 10. Status / Error messaging: explicit badge + words, never raw red alone */
+    #galleryError:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(214, 220, 255, 0.06);
+      border: 1px solid rgba(255, 160, 140, 0.35);
+      color: #FFD6CC;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 500;
+    }
+
+    /* 11. Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
   </style>
   <meta property="og:url" content="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta property="og:site_name" content="Abdelaziz Osman">
@@ -5120,7 +5374,7 @@ html[dir="rtl"] .lang-toggle {
     <div class="nav-container">
       <a class="brand" href="#hero">
         <span class="brand-name" data-i18n="brandName">Abdelaziz Osman</span>
-        <span class="brand-subtitle" data-i18n="brandSub">Lead Architect · PMC · BIM</span>
+        <span class="brand-subtitle" data-i18n="brandSub">Architect Team Leader · BIM · PMC</span>
       </a>
 
       <ul class="nav-links" id="navLinks">
@@ -7377,7 +7631,7 @@ html[dir="rtl"] .lang-toggle {
     const i18n = {
       en: {
         brandName: "Abdelaziz Osman",
-        brandSub: "Lead Architect · PMC · BIM",
+        brandSub: "Architect Team Leader · BIM · PMC",
         filterAll: "Other projects (26)",
         filterFeatured: "Featured projects (5)",
         filterTowers: "High-Rise Towers",

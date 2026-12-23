@@ -5355,6 +5355,106 @@ html[dir="rtl"] .lang-toggle {
       }
     }
 
+
+    /* ============================================================
+       MOTION & VIEW TRANSITIONS PROTOTYPE (Transitions.dev + MotionSites + UIArc)
+       Zero external libraries — 60 FPS GPU-composited
+       ============================================================ */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 320ms;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    ::view-transition-old(root) {
+      animation-name: aoFadeOut;
+    }
+    ::view-transition-new(root) {
+      animation-name: aoFadeIn;
+    }
+    @keyframes aoFadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to   { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes aoFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Smooth Modal & Gallery Image Glide */
+    #projectModal {
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #projectModal .modal-box {
+      transform: translateY(16px) scale(0.985);
+      opacity: 0;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #projectModal.active .modal-box {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    #modalImg.ao-img-swap {
+      animation: aoImgGlide 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes aoImgGlide {
+      from { opacity: 0.35; transform: scale(0.992); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Whisper-quiet architectural specular sheen (desktop fine pointer only) */
+    @media (hover: hover) and (pointer: fine) {
+      .project-card::before,
+      .capability-card::before,
+      .inquiry-tile::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        background: radial-gradient(
+          440px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(220, 226, 255, 0.07),
+          rgba(220, 226, 255, 0.02) 38%,
+          transparent 68%
+        );
+      }
+      .project-card:hover::before,
+      .capability-card:hover::before,
+      .inquiry-tile:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* Calm staggered card entrance */
+    .ao-stagger-ready {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .ao-stagger-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 560ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+      transition-delay: var(--ao-delay, 0ms) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root),
+      ::view-transition-new(root),
+      #modalImg.ao-img-swap {
+        animation: none !important;
+      }
+      .ao-stagger-ready,
+      .ao-stagger-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
   </style>
   <meta property="og:url" content="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta property="og:site_name" content="Abdelaziz Osman">
@@ -8036,10 +8136,19 @@ html[dir="rtl"] .lang-toggle {
 
     let currentLang = 'en';
 
+    function aoRunTransition(updateFn) {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced && typeof document.startViewTransition === 'function') {
+        document.startViewTransition(updateFn);
+      } else {
+        updateFn();
+      }
+    }
+
     function toggleLanguage() {
       currentLang = (currentLang === 'en') ? 'ar' : 'en';
       localStorage.setItem('preferredLang', currentLang);
-      applyLanguage(currentLang);
+      aoRunTransition(() => applyLanguage(currentLang));
     }
 
         function applyLanguage(lang) {
@@ -9120,6 +9229,9 @@ function selectModalImage(index) {
   currentImgIdx = Math.max(0, Math.min(index, project.images.length - 1));
   modalImg.classList.remove('zoomed');
   modalImg.style.transform = 'scale(1)';
+  modalImg.classList.remove('ao-img-swap');
+  void modalImg.offsetWidth;
+  modalImg.classList.add('ao-img-swap');
   modalImg.src = project.images[currentImgIdx];
   modalImg.alt = (currentLang === 'ar' ? project.titleAr : project.titleEn) + ' — ' + (currentImgIdx + 1);
   document.getElementById('galleryError').hidden = true;
@@ -9166,6 +9278,60 @@ modal.addEventListener('keydown', e => {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
+
+(function initMotionPrototype() {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  // 1. Pointer-reactive specular sheen (desktop fine pointer only, rAF-throttled)
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let rafId = 0;
+    let activeCard = null;
+    let px = 0, py = 0;
+    document.addEventListener('pointermove', function(e) {
+      const card = e.target.closest('.project-card, .capability-card, .inquiry-tile');
+      if (!card) return;
+      activeCard = card;
+      px = e.clientX;
+      py = e.clientY;
+      if (!rafId) {
+        rafId = requestAnimationFrame(function() {
+          rafId = 0;
+          if (!activeCard) return;
+          const r = activeCard.getBoundingClientRect();
+          activeCard.style.setProperty('--mx', (px - r.left) + 'px');
+          activeCard.style.setProperty('--my', (py - r.top) + 'px');
+        });
+      }
+    }, { passive: true });
+  }
+
+  // 2. Calm architectural staggered reveal on scroll
+  if ('IntersectionObserver' in window) {
+    const groups = document.querySelectorAll('.capabilities-grid, .featured-projects, .projects-grid, .credentials-grid, .inquiry-grid');
+    const io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ao-stagger-visible');
+          entry.target.classList.remove('ao-stagger-ready');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    groups.forEach(function(group) {
+      Array.from(group.children).forEach(function(el, i) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          el.style.setProperty('--ao-delay', Math.min((i % 4) * 55, 180) + 'ms');
+          el.classList.add('ao-stagger-ready');
+          io.observe(el);
+        }
+      });
+    });
+  }
+})();
+
 </script>
 </body>
 </html>

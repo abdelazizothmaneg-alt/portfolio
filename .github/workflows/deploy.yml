@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir -p _site/assets/fonts/sf-pro
           cp index.html _site/
+          [ -f index-demo.html ] && cp index-demo.html _site/
           [ -f .nojekyll ] && cp .nojekyll _site/
           cp -r assets/web _site/assets/
           [ -d assets/diagrams ] && cp -r assets/diagrams _site/assets/

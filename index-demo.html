@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Abdelaziz Osman</title>
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Abdelaziz Osman — Lead Architect &amp; PMC Architect with 12+ years of experience across Saudi Arabia and Egypt. PMP®, LEED® Green Associate™, Saudi Council of Engineers Accredited.">
   <meta name="author" content="Abdelaziz Osman">
   <link rel="icon" type="image/jpeg" href="assets/web/profile.jpg">
@@ -5189,12 +5189,25 @@ html[dir="rtl"] .lang-toggle {
     .filter-btn,
     .inquiry-social-btn,
     .nav-links a,
-    .hero-role-capsules .hero-role-pill,
-    .hero-credentials-bar span:not(.bar-sep),
     .project-region-badge,
     .timeline-evidence-link {
       white-space: nowrap !important;
       flex-shrink: 0;
+    }
+    @media (min-width: 601px) {
+      .hero-role-capsules .hero-role-pill,
+      .hero-credentials-bar span:not(.bar-sep) {
+        white-space: nowrap !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .container, .nav-container { padding-inline: 16px !important; box-sizing: border-box !important; }
+      .nav-brand { min-width: 0 !important; flex: 1 1 auto !important; overflow: hidden !important; }
+      .brand-subtitle { font-size: 10px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+      .nav-controls { gap: 6px !important; flex-shrink: 0 !important; }
+      .lang-toggle, .nav-cta { padding: 6px 10px !important; font-size: 11.5px !important; }
+      .hero-role-capsules .hero-role-pill,
+      .hero-credentials-bar span:not(.bar-sep) { display: inline-block !important; white-space: normal !important; max-width: 100% !important; box-sizing: border-box !important; }
     }
 
     /* 5. Slashed zeroes & tabular numerals for codes, numbers, dates, specs */

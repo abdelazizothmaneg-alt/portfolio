@@ -5572,6 +5572,69 @@ html[dir="rtl"] .lang-toggle {
       #aoHoverPreview { display: none !important; }
     }
 
+
+    /* ============================================================
+       CONCENTRIC BORDER RADIUS SYSTEM (CSS Custom Properties + calc/max)
+       Formula: inner = max(0px, max(outer / 2, outer - border - gap))
+       ============================================================ */
+    .hero-portrait-frame {
+      --r-outer: 26px;
+      --r-border: 1px;
+      --r-gap: 14px;
+      border-radius: var(--r-outer) !important;
+    }
+    .hero-portrait-frame img {
+      border-radius: max(0px, max(calc(var(--r-outer) / 2), calc(var(--r-outer) - var(--r-border) - var(--r-gap)))) !important;
+    }
+
+    .project-card {
+      --r-outer: 24px;
+      --r-border: 1px;
+      --r-gap: 16px;
+      border-radius: var(--r-outer) !important;
+    }
+    .project-card .project-media {
+      border-radius: max(0px, max(calc(var(--r-outer) / 2), calc(var(--r-outer) - var(--r-border) - var(--r-gap)))) !important;
+    }
+
+    .inquiry-card {
+      --r-outer: 16px;
+      --r-border: 1px;
+      --r-inset: 3px;
+      border-radius: var(--r-outer) !important;
+    }
+    .inquiry-card .inquiry-tile,
+    .inquiry-tile {
+      --r-parent: 16px;
+      --r-parent-border: 1px;
+      --r-inset: 3px;
+      border-radius: max(0px, min(var(--r-parent), calc(var(--r-parent) - var(--r-parent-border) - var(--r-inset)))) !important;
+    }
+
+    #projectModal .modal-box {
+      --r-outer: 8px;
+      --r-border: 1px;
+      border-radius: var(--r-outer);
+    }
+    #projectModal .exec-brief-card {
+      border-radius: max(0px, calc(var(--r-outer, 8px) / 2)) !important;
+    }
+    @media (max-width: 600px) {
+      #projectModal .modal-box {
+        --r-outer: 0px;
+      }
+    }
+
+    #aoHoverPreview {
+      --r-outer: 16px;
+      --r-border: 1px;
+      --r-gap: 8px;
+      border-radius: var(--r-outer) !important;
+    }
+    #aoHoverPreview img {
+      border-radius: max(0px, max(calc(var(--r-outer) / 2), calc(var(--r-outer) - var(--r-border) - var(--r-gap)))) !important;
+    }
+
   </style>
   <meta property="og:url" content="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta property="og:site_name" content="Abdelaziz Osman">

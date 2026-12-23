@@ -746,3 +746,16 @@ Fixed `.project-card:first-child` override in `index.html` and `index-demo.html`
    - Added `fetchpriority="high" decoding="async"` to the hero portrait and `loading="lazy" decoding="async"` across all 30 project card images.
    - Added lightweight `window.portfolioTrack` helper (UTM capture + resume/WhatsApp/email/LinkedIn/Behance/project-open tracking, auto-bridging to PostHog/GA/Plausible when connected, zero external bloat).
 - Verified 0 JS syntax errors and 100% SHA-256 parity across `PORTFOLIO` and `PORTFOLIO_DEPLOY`.
+
+
+## 2026-12-24 — Concentric Border Radius Audit & Fix + Architectural Micro-Interactions Prototype
+1. **Concentric Border Radius System (`index.html` & `index-demo.html`)**:
+   - Derived inner radii via CSS custom properties + `calc()` + `max(0px, max(outer / 2, outer - border - gap))`:
+     - `.hero-portrait-frame` (`26px`, `1px`, `14px`) → `img`: `20px` → `13px`
+     - `.project-card` (`24px`, `1px`, `16px`) → `.project-media`: `18px` → `12px`
+     - `.inquiry-card` (`16px`, `1px`) → `.inquiry-tile`: `18px` → `12px`
+     - `#projectModal .modal-box` (`8px`, `1px`) → `.exec-brief-card`: `14px` → `4px` (`0px` on `<= 600px`)
+     - `#aoHoverPreview` (`16px`, `1px`, `8px`) → `img`: `10px` → `8px`
+   - Visually verified corner diagonals on Desktop (1440px) and Mobile (430px).
+2. **Architectural Micro-Interactions Prototype (`index-demo.html` only)**:
+   - Added **Text Roll on Hover** (nav & hero links, synced with EN/AR switching), **Subtle Magnetic Button** (±5px max), **Hover Image Reveal** on Career History project chips, and **Calm Reveal Footer**.

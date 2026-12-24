@@ -5922,6 +5922,82 @@ html[dir="rtl"] .lang-toggle {
       }
     }
 
+
+    /* ============================================================
+       UNIFIED ARCHITECTURAL SECTION VERTICAL RHYTHM & CLEAN FOOTER
+       Exact uniform 96px desktop / 72px mobile spacing between ALL sections
+       ============================================================ */
+    #hero.cinematic-hero {
+      padding-bottom: 48px !important;
+    }
+    main > section:not(#hero),
+    #expertise,
+    #projects,
+    #accreditations,
+    #career,
+    #contact,
+    .timeline-section,
+    .inquiry-section {
+      padding-top: 48px !important;
+      padding-bottom: 48px !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    #contact,
+    .inquiry-section {
+      padding-bottom: 64px !important;
+    }
+    #projects .featured-projects {
+      margin-top: 24px !important;
+      margin-bottom: 28px !important;
+    }
+    #projects .project-archive {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    #career .timeline {
+      margin-bottom: 0 !important;
+    }
+    #career .timeline-item:last-child {
+      margin-bottom: 0 !important;
+    }
+    @media (max-width: 768px) {
+      #hero.cinematic-hero {
+        padding-bottom: 36px !important;
+      }
+      main > section:not(#hero),
+      #expertise,
+      #projects,
+      #accreditations,
+      #career,
+      #contact,
+      .timeline-section,
+      .inquiry-section {
+        padding-top: 36px !important;
+        padding-bottom: 36px !important;
+      }
+      #contact,
+      .inquiry-section {
+        padding-bottom: 48px !important;
+      }
+    }
+
+    /* Clean transparent footer flush to bottom — zero dark bar or bottom gap */
+    footer {
+      background: transparent !important;
+      padding: 28px 0 !important;
+      margin: 0 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    footer.ao-footer-hidden {
+      opacity: 0.35;
+      transform: none !important;
+    }
+    #genArtBg {
+      height: 100vh !important;
+      height: 100lvh !important;
+    }
+
   </style>
   <meta property="og:url" content="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta property="og:site_name" content="Abdelaziz Osman">

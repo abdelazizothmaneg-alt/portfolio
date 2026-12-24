@@ -773,3 +773,11 @@ Promoted the approved prototype (`index-demo.html`) to live `index.html` (restor
 - Calm Reveal Footer
 - Concentric Border Radius System via CSS custom properties + `calc()` + `max()`
 - Verified 0 JS syntax errors and 100% SHA-256 parity.
+
+
+## 2026-12-24 — Promote 4-Panel Expanding Architectural Accordion + Unified Spacing & Clean Footer to Live index.html
+Promoted the approved 4-Panel Expanding Architectural Accordion showcase (`#flagshipAccordion`: `01` King Fahd Landmark Towers, `02` Al-Mousa Commercial & Business Complex, `03` Talda Residential Compound, `04` Jazan Sunset Corniche Waterfront) to production `index.html` across `PORTFOLIO` and `PORTFOLIO_DEPLOY`:
+- Smooth 540ms `flex-grow` expansion on hover/click with concentric border radii (`24px` outer → `12px` inner), dynamic bilingual EN/AR editorial caption bar, spec chips, and `Open Gallery ↗` trigger.
+- Mobile responsive vertical accordion on `<= 640px`.
+- Unified vertical section rhythm (`96px` desktop / `72px` mobile) and clean transparent footer flush to the bottom.
+- Verified 0 JS syntax errors and 100% SHA-256 parity (`ce1b7c3cd61d0b45...`).

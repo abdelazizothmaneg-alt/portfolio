@@ -791,3 +791,14 @@ Promoted the approved 4-Panel Expanding Architectural Accordion showcase (`#flag
      - **Left 1/3**: Independently scrollable architectural dossier (Title, Meta, Status, Description, Executive Case Brief, Specs Grid, Video toggle, Inquire & Behance CTAs).
      - **Middle + Right 2/3**: Full-height **Expanding Architectural Accordion** (`#modalAccordionStage`) with hover/click expansion, sliding 6-slice window + `< prev / next >` controls for projects with >6 images, click-active to toggle full-frame `object-fit: contain`, and responsive 1-column mobile layout.
 - Verified 0 JS syntax errors and 100% SHA-256 parity across `PORTFOLIO` and `PORTFOLIO_DEPLOY`.
+
+
+## 2026-12-24 — Project Modal Architectural Accordion Refinements (Live)
+
+**Summary:** Completed the three user-requested refinements on `#projectModal` and `#flagshipAccordion` across `index.html` and `index-demo.html`:
+1. **Uncropped Full-Image Default**: Active modal accordion slice displays the full architectural render uncropped (`object-fit: contain`) by default; clicking the active slice toggles fill/cover mode.
+2. **Click-Only Accordion Interaction**: Disabled hover auto-switching (`mouseenter`) on both `#flagshipAccordion` (6 flagship panels) and `#modalAccordionStage` so slices remain stable until explicitly clicked.
+3. **Flexible Aspect-Ratio Active Slide**: Added `fitActiveSliceWidth(btn)` + responsive resize handler in `#modalAccordionStage` computing `--active-w` dynamically from `img.naturalWidth / img.naturalHeight * stage.clientHeight` (clamped cleanly to reserve space for inactive slices), eliminating black pillarbox sidebars on portrait renders while letting inactive slices (`flex: 1 1 0%`) fill remaining width smoothly.
+
+**Changed files:** `index.html`, `index-demo.html`, `ANTIGRAVITY_HANDOFF.md` (100% SHA-256 parity between `D:\_Course\PORTFOLIO` and `D:\_Course\PORTFOLIO_DEPLOY`).
+**Verification:** `node --check` passed on all inline scripts; SHA-256 parity verified; deployed via GitHub Actions to `https://abdelazizothmaneg-alt.github.io/portfolio/`.

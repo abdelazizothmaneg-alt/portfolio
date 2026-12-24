@@ -6140,19 +6140,20 @@ html[dir="rtl"] .lang-toggle {
     }
     .modal-acc-slice {
       position: relative;
-      flex: 0.48 1 0%;
-      min-width: 0;
+      flex: 1 1 0%;
+      min-width: 48px;
       height: 100%;
       overflow: hidden;
       cursor: pointer;
       border: none;
       padding: 0;
       background: #0A0A0B;
-      transition: flex-grow 540ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: flex-grow;
+      transition: flex 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: flex-basis, flex-grow;
     }
     .modal-acc-slice.is-active {
-      flex: 5.8 1 0%;
+      flex: 0 0 var(--active-w, 72%);
+      max-width: calc(100% - var(--inactive-reserve, 140px));
     }
     .modal-acc-slice img {
       width: 100%;
@@ -10482,10 +10483,83 @@ modal.addEventListener('keydown', e => {
       }
     }
 
-    stage.querySelectorAll('.modal-acc-slice').forEach(function(btn) {
+    const allSlices = Array.from(stage.querySelectorAll('.modal-acc-slice'));
+    const inactiveCount = Math.max(0, allSlices.length - 1);
+    const minSliceW = 54;
+    const gapsTotal = Math.max(0, allSlices.length - 1) * 6;
+    const reserveW = inactiveCount * minSliceW + gapsTotal;
+    stage.style.justifyContent = allSlices.length === 1 ? 'center' : '';
+
+    function fitActiveSliceWidth(btn) {
+      if (!btn || !btn.classList.contains('is-active')) return;
+      if (window.innerWidth <= 600) {
+        btn.style.removeProperty('--active-w');
+        btn.style.removeProperty('--inactive-reserve');
+        return;
+      }
+      const imgEl = btn.querySelector('img');
+      const stageW = stage.clientWidth;
+      const stageH = stage.clientHeight;
+      if (!imgEl || !stageW || !stageH) return;
+      const nw = imgEl.naturalWidth;
+      const nh = imgEl.naturalHeight;
+      if (!nw || !nh) return;
+      const ratio = nw / nh;
+      const maxAllowed = Math.max(220, stageW - reserveW);
+      const minAllowed = Math.min(maxAllowed, Math.max(220, stageW * 0.28));
+      const idealW = Math.max(minAllowed, Math.min(stageH * ratio, maxAllowed));
+      btn.style.setProperty('--active-w', Math.round(idealW) + 'px');
+      btn.style.setProperty('--inactive-reserve', reserveW + 'px');
+    }
+
+    if (!window._modalAccResizeBound) {
+      window._modalAccResizeBound = true;
+      window.addEventListener('resize', function() {
+        const curStage = document.getElementById('modalAccordionStage');
+        if (!curStage) return;
+        const curAct = curStage.querySelector('.modal-acc-slice.is-active');
+        if (!curAct) return;
+        const slices = Array.from(curStage.querySelectorAll('.modal-acc-slice'));
+        const inact = Math.max(0, slices.length - 1);
+        const resW = inact * 54 + Math.max(0, slices.length - 1) * 6;
+        if (window.innerWidth <= 600) {
+          curAct.style.removeProperty('--active-w');
+          curAct.style.removeProperty('--inactive-reserve');
+          return;
+        }
+        const imgEl = curAct.querySelector('img');
+        const sW = curStage.clientWidth;
+        const sH = curStage.clientHeight;
+        if (!imgEl || !sW || !sH || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+        const maxA = Math.max(220, sW - resW);
+        const minA = Math.min(maxA, Math.max(220, sW * 0.28));
+        const idW = Math.max(minA, Math.min(sH * (imgEl.naturalWidth / imgEl.naturalHeight), maxA));
+        curAct.style.setProperty('--active-w', Math.round(idW) + 'px');
+        curAct.style.setProperty('--inactive-reserve', resW + 'px');
+      }, { passive: true });
+    }
+
+    allSlices.forEach(function(btn) {
       const isAct = parseInt(btn.dataset.imgIdx, 10) === activeIdx;
       btn.classList.toggle('is-active', isAct);
-      if (!isAct) btn.classList.remove('is-contain');
+      if (!isAct) {
+        btn.classList.remove('is-contain');
+        btn.style.removeProperty('--active-w');
+        btn.style.removeProperty('--inactive-reserve');
+      } else {
+        const imgEl = btn.querySelector('img');
+        if (imgEl && imgEl.complete && imgEl.naturalWidth) {
+          fitActiveSliceWidth(btn);
+          requestAnimationFrame(function() { fitActiveSliceWidth(btn); });
+        } else if (imgEl) {
+          imgEl.addEventListener('load', function() {
+            if (btn.classList.contains('is-active')) {
+              fitActiveSliceWidth(btn);
+              requestAnimationFrame(function() { fitActiveSliceWidth(btn); });
+            }
+          }, { once: true });
+        }
+      }
       btn.setAttribute('aria-expanded', isAct ? 'true' : 'false');
     });
 

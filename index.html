@@ -5998,6 +5998,288 @@ html[dir="rtl"] .lang-toggle {
       height: 100lvh !important;
     }
 
+
+    /* ============================================================
+       WIDE 1/3 INFO + 2/3 EXPANDING ACCORDION PROJECT MODAL
+       ============================================================ */
+    #projectModal .modal-box {
+      --r-outer: 24px;
+      --r-border: 1px;
+      --r-gap: 20px;
+      width: min(1380px, 95vw) !important;
+      max-width: 1380px !important;
+      max-height: 92svh !important;
+      padding: var(--r-gap) !important;
+      border-radius: var(--r-outer) !important;
+      background: #101012 !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .modal-split-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) minmax(0, 2fr);
+      gap: 22px;
+      align-items: stretch;
+      min-height: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+    /* Left 1/3: Architectural Dossier Info Column */
+    .modal-info-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      padding-inline-end: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+    .modal-info-col .modal-title {
+      margin-top: 0 !important;
+      margin-bottom: 6px !important;
+      font-size: clamp(20px, 2vw, 26px) !important;
+      line-height: 1.2 !important;
+    }
+    .modal-info-col .modal-meta-bar {
+      font-size: 12px !important;
+      margin-bottom: 4px !important;
+    }
+    .modal-info-col .modal-project-status {
+      font-size: 12.5px !important;
+      margin: 4px 0 14px !important;
+    }
+    .modal-info-col .modal-desc-text {
+      font-size: 13.5px !important;
+      line-height: 1.65 !important;
+      margin: 0 0 14px !important;
+      color: #D4D4D8 !important;
+    }
+    .modal-info-col .exec-brief-grid {
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+      margin: 0 0 14px !important;
+    }
+    .modal-info-col .exec-brief-card {
+      padding: 11px 13px !important;
+      border-radius: max(0px, calc(var(--r-outer) / 2)) !important;
+    }
+    .modal-info-col .exec-brief-text {
+      font-size: 12.5px !important;
+      line-height: 1.55 !important;
+    }
+    .modal-info-col .modal-specs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+      padding: 12px 14px !important;
+      margin: 0 0 14px !important;
+      border-radius: 12px !important;
+    }
+    .modal-info-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .modal-info-actions .btn {
+      font-size: 12px !important;
+      padding: 10px 16px !important;
+    }
+
+    /* Right 2/3: Expanding Architectural Accordion Gallery Column */
+    .modal-gallery-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+    .modal-gallery-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-gallery-topbar .modal-view-tabs {
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+    }
+    #projectModal .modal-close {
+      position: static !important;
+      margin: 0 !important;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 980px !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #FFFFFF !important;
+      flex-shrink: 0;
+    }
+    #projectModal .modal-close:hover {
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    .modal-accordion-stage {
+      display: flex;
+      gap: 6px;
+      height: clamp(380px, 64svh, 640px);
+      width: 100%;
+      border-radius: max(0px, max(calc(var(--r-outer) / 2), calc(var(--r-outer) - var(--r-border) - var(--r-gap))));
+      overflow: hidden;
+      background: #0A0A0B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .modal-acc-slice {
+      position: relative;
+      flex: 0.48 1 0%;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      background: #0A0A0B;
+      transition: flex-grow 540ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: flex-grow;
+    }
+    .modal-acc-slice.is-active {
+      flex: 5.8 1 0%;
+    }
+    .modal-acc-slice img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.62) saturate(0.88);
+      transform: scale(1.03);
+      transition: filter 440ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-acc-slice:hover img {
+      filter: brightness(0.84) saturate(0.96);
+    }
+    .modal-acc-slice.is-active img {
+      filter: brightness(1) saturate(1);
+      transform: scale(1);
+    }
+    .modal-acc-slice.is-active.is-contain img {
+      object-fit: contain;
+      background: #0A0A0B;
+    }
+    .modal-acc-slice::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 11, 0.76) 0%,
+        rgba(10, 10, 11, 0.36) 14%,
+        rgba(10, 10, 11, 0.08) 32%,
+        rgba(10, 10, 11, 0) 52%
+      );
+    }
+    .modal-acc-idx {
+      position: absolute;
+      inset-inline-start: 14px;
+      bottom: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      font-variant-numeric: slashed-zero tabular-nums;
+    }
+    .modal-acc-slice.is-active .modal-acc-idx {
+      color: #FFFFFF;
+    }
+    .modal-acc-dash {
+      display: inline-block;
+      width: 0;
+      height: 1.5px;
+      background: #FFFFFF;
+      opacity: 0;
+      transition: width 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    }
+    .modal-acc-slice.is-active .modal-acc-dash {
+      width: 16px;
+      opacity: 1;
+    }
+    .modal-gallery-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .modal-gallery-footer .gallery-controls {
+      margin: 0 !important;
+    }
+    .modal-zoom-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8E8E93;
+    }
+    /* Keep legacy stage hidden inside renders view since accordion replaces it */
+    #modalRendersView #projectImageStage,
+    #modalRendersView #modalThumbs {
+      display: none !important;
+    }
+
+    @media (max-width: 960px) {
+      #projectModal .modal-box {
+        width: 96vw !important;
+        max-height: 94svh !important;
+        overflow-y: auto !important;
+        padding: 16px !important;
+      }
+      .modal-split-grid {
+        grid-template-columns: 1fr !important;
+        overflow: visible !important;
+      }
+      .modal-gallery-col {
+        order: -1;
+      }
+      .modal-info-col {
+        overflow-y: visible !important;
+        padding-inline-end: 0 !important;
+      }
+      .modal-accordion-stage {
+        height: 360px;
+      }
+    }
+    @media (max-width: 600px) {
+      #projectModal .modal-box {
+        width: 100% !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        --r-outer: 0px;
+      }
+      .modal-accordion-stage {
+        flex-direction: column;
+        height: 420px;
+      }
+      .modal-acc-slice {
+        flex: 0.55 1 0%;
+        width: 100%;
+      }
+      .modal-acc-slice.is-active {
+        flex: 4.5 1 0%;
+      }
+    }
+
   </style>
   <meta property="og:url" content="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta property="og:site_name" content="Abdelaziz Osman">
@@ -6744,73 +7026,85 @@ html[dir="rtl"] .lang-toggle {
   <!-- Interactive Project Gallery Modal (Upstairs Architectural System) -->
   <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" onclick="closeProjectModal(event)">
     <div class="modal-box" tabindex="-1" onclick="event.stopPropagation()">
-      <button type="button" class="modal-close" aria-label="Close project" onclick="closeProjectModal()">&times;</button>
-<h3 id="modalTitle" class="modal-title" style="margin-top:1.5rem;"></h3>
-      <div id="modalMeta" class="modal-meta-bar"></div>
-<div id="modalProjectStatus" class="modal-project-status"></div>
-      
-      <!-- Architectural Modal View Tabs -->
-      <div class="modal-view-tabs" id="modalViewTabs">
-        <button class="modal-tab-btn active" id="tabModeRenders" onclick="switchModalView('renders')">
-          <span data-i18n="tabVisualRenders">Render</span>
-        </button>
-        <button class="modal-tab-btn" id="tabModeConcept" onclick="switchModalView('concept')">
-          <span>📐</span>
-          <span data-i18n="tabConceptEvolution">Concept &amp; Massing Evolution</span>
-        </button>
-        <button class="modal-tab-btn" id="tabModeDrawings" onclick="switchModalView('drawings')">
-          <span>🏛️</span>
-          <span data-i18n="tabArchDrawings">Architectural Plans &amp; Layout</span>
-        </button>
-      </div>
+      <div class="modal-split-grid">
+        <!-- LEFT 1/3: Project Information Dossier -->
+        <div class="modal-info-col">
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <div id="modalMeta" class="modal-meta-bar"></div>
+          <div id="modalProjectStatus" class="modal-project-status"></div>
 
-      <!-- VIEW 1: Visual Renders (Default) -->
-      <div id="modalRendersView" class="modal-tab-content">
-        <div class="modal-main-stage" id="projectImageStage">
-          <img id="modalImg" class="modal-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Project Visual">
+          <p id="modalDesc" class="modal-desc-text"></p>
+          <div id="modalCaseBrief" class="exec-brief-grid" hidden></div>
+          <div id="modalProjectDetails"></div>
+
+          <!-- Detailed Project Specifications Grid -->
+          <div id="modalSpecsGrid" class="modal-specs-grid" style="display:none;"></div>
+
+          <!-- 4K Video Walkthrough Container -->
+          <div id="modalEmbedContainer" hidden style="margin:0.75rem 0;"><button type="button" id="modalEmbedToggle" class="btn btn-outline" aria-expanded="false" onclick="toggleProjectVideo()">Watch project video</button><div id="modalEmbedStage" hidden style="margin-top:12px;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;"></div></div>
+          <div id="modalVideoContainer" style="display:none; margin: 0.75rem 0;">
+            <video id="modalVideo" preload="none" controls style="width:100%; border-radius:8px; border: 1px solid rgba(255,255,255,0.1); background:#000;">
+              <source src="" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+
+          <div class="modal-info-actions">
+            <a class="btn btn-solid" href="#contact" onclick="closeProjectModal()" data-i18n="btnInquire">Inquire Concerning This Project</a>
+            <a id="modalBehanceBtn" class="btn btn-outline" href="https://www.behance.net/AbdelazizOthman" target="_blank" rel="noopener">
+              <span>VIEW CASE STUDY ON BEHANCE ↗</span>
+            </a>
+          </div>
         </div>
-        <div class="gallery-controls"><button type="button" id="galleryPrev" onclick="stepProjectImage(-1)" aria-label="Previous image">‹</button><span id="galleryCount" role="status" aria-live="polite"></span><button type="button" id="galleryNext" onclick="stepProjectImage(1)" aria-label="Next image">›</button></div><p id="galleryError" role="status" hidden></p><div class="modal-thumbs-strip" id="modalThumbs" aria-label="Project images"></div>
-      </div>
 
-      <!-- VIEW 2: Concept & Evolutionary Diagrams -->
-      <div id="modalConceptView" class="modal-tab-content" style="display:none;">
-        <div class="modal-diagram-stage">
-          <img id="modalConceptImg" class="modal-diagram-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Concept Evolution Diagram" style="width:100%; border-radius:6px; border:1px solid var(--border); background:#0C0E14;">
+        <!-- RIGHT 2/3: Expanding Architectural Accordion Gallery -->
+        <div class="modal-gallery-col">
+          <div class="modal-gallery-topbar">
+            <div class="modal-view-tabs" id="modalViewTabs">
+              <button class="modal-tab-btn active" id="tabModeRenders" onclick="switchModalView('renders')">
+                <span data-i18n="tabVisualRenders">Render</span>
+              </button>
+              <button class="modal-tab-btn" id="tabModeConcept" onclick="switchModalView('concept')">
+                <span>📐</span>
+                <span data-i18n="tabConceptEvolution">Concept &amp; Massing Evolution</span>
+              </button>
+              <button class="modal-tab-btn" id="tabModeDrawings" onclick="switchModalView('drawings')">
+                <span>🏛️</span>
+                <span data-i18n="tabArchDrawings">Architectural Plans &amp; Layout</span>
+              </button>
+            </div>
+            <button type="button" class="modal-close" aria-label="Close project" onclick="closeProjectModal()">&times;</button>
+          </div>
+
+          <!-- VIEW 1: Visual Renders (Expanding Architectural Accordion) -->
+          <div id="modalRendersView" class="modal-tab-content">
+            <div class="modal-accordion-stage" id="modalAccordionStage" aria-label="Project gallery accordion"></div>
+            <div class="modal-main-stage" id="projectImageStage" aria-hidden="true">
+              <img id="modalImg" class="modal-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Project Visual">
+            </div>
+            <div class="modal-gallery-footer">
+              <div class="gallery-controls"><button type="button" id="galleryPrev" onclick="stepProjectImage(-1)" aria-label="Previous image">‹</button><span id="galleryCount" role="status" aria-live="polite"></span><button type="button" id="galleryNext" onclick="stepProjectImage(1)" aria-label="Next image">›</button></div>
+              <span class="modal-zoom-hint" id="modalZoomHint">Hover slices to expand · Click active to fit</span>
+            </div>
+            <p id="galleryError" role="status" hidden></p>
+            <div class="modal-thumbs-strip" id="modalThumbs" aria-label="Project images"></div>
+          </div>
+
+          <!-- VIEW 2: Concept & Evolutionary Diagrams -->
+          <div id="modalConceptView" class="modal-tab-content" style="display:none;">
+            <div class="modal-diagram-stage">
+              <img id="modalConceptImg" class="modal-diagram-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Concept Evolution Diagram" style="width:100%; border-radius:10px; border:1px solid var(--border); background:#0C0E14;">
+            </div>
+            <div id="modalConceptText" class="modal-concept-narrative" style="margin-top:1rem; font-size:13.5px; line-height:1.7; color:#E2E8F0; background:#0E1118; padding:16px 20px; border-radius:10px; border:1px solid rgba(255, 255, 255, 0.1);"></div>
+          </div>
+
+          <!-- VIEW 3: Architectural Drawings & Technical Layout -->
+          <div id="modalDrawingsView" class="modal-tab-content" style="display:none;">
+            <div class="modal-drawings-stage">
+              <img id="modalDrawingsImg" class="modal-drawings-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Architectural Plan & Layout" style="width:100%; border-radius:10px; border:1px solid var(--border); background:#0C0E14;">
+            </div>
+          </div>
         </div>
-        <div id="modalConceptText" class="modal-concept-narrative" style="margin-top:1.25rem; font-size:14px; line-height:1.75; color:#E2E8F0; background:#0E1118; padding:20px 24px; border-radius:6px; border:1px solid rgba(197, 168, 128, 0.2); box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);"></div>
-      </div>
-
-      <!-- VIEW 3: Architectural Drawings & Technical Layout -->
-      <div id="modalDrawingsView" class="modal-tab-content" style="display:none;">
-        <div class="modal-drawings-stage">
-          <img id="modalDrawingsImg" class="modal-drawings-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Architectural Plan & Layout" style="width:100%; border-radius:6px; border:1px solid var(--border); background:#0C0E14;">
-        </div>
-      </div>
-
-      <!-- Shared Metadata & Details -->
-      
-      
-      <p id="modalDesc" class="modal-desc-text"></p>
-      <div id="modalCaseBrief" class="exec-brief-grid" hidden></div>
-      <div id="modalProjectDetails"></div>
-
-      <!-- Detailed Project Specifications Grid -->
-      <div id="modalSpecsGrid" class="modal-specs-grid" style="display:none;"></div>
-
-      <!-- 4K Video Walkthrough Container -->
-      <div id="modalEmbedContainer" hidden style="margin:1.5rem 0;"><button type="button" id="modalEmbedToggle" class="btn btn-outline" aria-expanded="false" onclick="toggleProjectVideo()">Watch project video</button><div id="modalEmbedStage" hidden style="margin-top:16px;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;"></div></div>
-      <div id="modalVideoContainer" style="display:none; margin: 1.5rem 0;">
-        <video id="modalVideo" preload="none" controls style="width:100%; border-radius:8px; border: 1px solid rgba(255,255,255,0.1); background:#000;">
-          <source src="" type="video/mp4">
-          Your browser does not support HTML5 video.
-        </video>
-      </div>
-      
-      <div style="display:flex; justify-content:flex-start; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
-        <a class="btn btn-solid" href="#contact" onclick="closeProjectModal()" data-i18n="btnInquire">Inquire Concerning This Project</a>
-        <a id="modalBehanceBtn" class="btn btn-outline" href="https://www.behance.net/AbdelazizOthman" target="_blank" rel="noopener">
-          <span>VIEW CASE STUDY ON BEHANCE ↗</span>
-        </a>
       </div>
     </div>
   </div>
@@ -10127,6 +10421,102 @@ modal.addEventListener('keydown', e => {
     };
   }
   renderSlot(0);
+})();
+
+
+(function initModalAccordionSync() {
+  const stage = document.getElementById('modalAccordionStage');
+  const zoomHint = document.getElementById('modalZoomHint');
+  if (!stage) return;
+
+  const MAX_VISIBLE_SLICES = 6;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function renderModalAccordion(activeIdx) {
+    if (typeof projectsData === 'undefined' || typeof currentProjIdx === 'undefined') return;
+    const project = projectsData[currentProjIdx];
+    if (!project || !project.images || !project.images.length) {
+      stage.replaceChildren();
+      return;
+    }
+
+    const total = project.images.length;
+    // Compute a sliding window of up to 6 slices centered around activeIdx
+    let start = 0;
+    if (total > MAX_VISIBLE_SLICES) {
+      start = Math.max(0, Math.min(activeIdx - 2, total - MAX_VISIBLE_SLICES));
+    }
+    const end = Math.min(total, start + MAX_VISIBLE_SLICES);
+
+    // Reuse existing slices if window matches, otherwise rebuild
+    const prevKey = stage.dataset.winKey || '';
+    const nextKey = currentProjIdx + ':' + start + ':' + end;
+
+    if (prevKey !== nextKey) {
+      stage.dataset.winKey = nextKey;
+      stage.replaceChildren();
+      for (let i = start; i < end; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'modal-acc-slice';
+        btn.dataset.imgIdx = String(i);
+        btn.setAttribute('aria-label', 'Image ' + (i + 1) + ' of ' + total);
+
+        const img = document.createElement('img');
+        img.src = project.images[i];
+        img.alt = (currentLang === 'ar' ? (project.titleAr || project.titleEn) : project.titleEn) + ' — ' + (i + 1);
+        img.decoding = 'async';
+
+        const badge = document.createElement('span');
+        badge.className = 'modal-acc-idx';
+        const dash = document.createElement('span');
+        dash.className = 'modal-acc-dash';
+        badge.append(dash, document.createTextNode(String(i + 1).padStart(2, '0')));
+
+        btn.append(img, badge);
+
+        if (finePointer) {
+          btn.addEventListener('pointerenter', function() {
+            const idx = parseInt(btn.dataset.imgIdx, 10);
+            if (idx !== currentImgIdx && typeof selectModalImage === 'function') {
+              selectModalImage(idx);
+            }
+          });
+        }
+        btn.addEventListener('click', function() {
+          const idx = parseInt(btn.dataset.imgIdx, 10);
+          if (idx === currentImgIdx) {
+            btn.classList.toggle('is-contain');
+          } else if (typeof selectModalImage === 'function') {
+            selectModalImage(idx);
+          }
+        });
+        stage.appendChild(btn);
+      }
+    }
+
+    stage.querySelectorAll('.modal-acc-slice').forEach(function(btn) {
+      const isAct = parseInt(btn.dataset.imgIdx, 10) === activeIdx;
+      btn.classList.toggle('is-active', isAct);
+      if (!isAct) btn.classList.remove('is-contain');
+      btn.setAttribute('aria-expanded', isAct ? 'true' : 'false');
+    });
+
+    if (zoomHint) {
+      zoomHint.textContent = (document.documentElement.lang === 'ar')
+        ? 'مرّر الماوس للتمدد · اضغط على الصورة لتكبير كامل الإطار'
+        : 'Hover slices to expand · Click active to fit full image';
+    }
+  }
+
+  // Hook into selectModalImage so prev/next arrows, keyboard, and initial open all sync the accordion
+  if (typeof window.selectModalImage === 'function') {
+    const _origSelect = window.selectModalImage;
+    window.selectModalImage = function(index) {
+      _origSelect(index);
+      renderModalAccordion(currentImgIdx);
+    };
+  }
 })();
 
 </script>

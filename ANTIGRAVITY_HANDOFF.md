@@ -781,3 +781,13 @@ Promoted the approved 4-Panel Expanding Architectural Accordion showcase (`#flag
 - Mobile responsive vertical accordion on `<= 640px`.
 - Unified vertical section rhythm (`96px` desktop / `72px` mobile) and clean transparent footer flush to the bottom.
 - Verified 0 JS syntax errors and 100% SHA-256 parity (`ce1b7c3cd61d0b45...`).
+
+
+## 2026-12-24 — 6-Panel Flagship Accordion + Wide 1/3 Info & 2/3 Expanding Accordion Project Modal
+1. **6-Panel Flagship Accordion**:
+   - Expanded `#flagshipAccordion` to 6 flagship projects (`01` King Fahd Towers, `02` Al-Mousa, `03` Talda, `04` Jazan Sunset Corniche, `05` Lulu & Jarir Strip Mall Hub, `06` Vivienda Residential Compound) and removed duplicate archive cards.
+2. **Wide Project Modal Redesign (All 30 Projects)**:
+   - Expanded `#projectModal .modal-box` to `min(1380px, 95vw)` with a 3-part layout (`grid-template-columns: 1fr 2fr`):
+     - **Left 1/3**: Independently scrollable architectural dossier (Title, Meta, Status, Description, Executive Case Brief, Specs Grid, Video toggle, Inquire & Behance CTAs).
+     - **Middle + Right 2/3**: Full-height **Expanding Architectural Accordion** (`#modalAccordionStage`) with hover/click expansion, sliding 6-slice window + `< prev / next >` controls for projects with >6 images, click-active to toggle full-frame `object-fit: contain`, and responsive 1-column mobile layout.
+- Verified 0 JS syntax errors and 100% SHA-256 parity across `PORTFOLIO` and `PORTFOLIO_DEPLOY`.

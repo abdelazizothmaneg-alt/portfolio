@@ -5697,6 +5697,231 @@ html[dir="rtl"] .lang-toggle {
       }
     }
 
+
+    /* ============================================================
+       FLAGSHIP 4-PANEL EXPANDING ARCHITECTURAL ACCORDION (PROTOTYPE)
+       ============================================================ */
+    .flagship-stage {
+      --r-outer: 24px;
+      --r-border: 1px;
+      --r-gap: 14px;
+      background: #121214;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--r-outer);
+      padding: var(--r-gap);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      margin-top: 28px;
+      isolation: isolate;
+    }
+    .flagship-slices {
+      display: flex;
+      gap: 6px;
+      height: 540px;
+      border-radius: max(0px, max(calc(var(--r-outer) / 2), calc(var(--r-outer) - var(--r-border) - var(--r-gap))));
+      overflow: hidden;
+      background: #0A0A0B;
+    }
+    .flagship-slice {
+      position: relative;
+      flex: 0.72 1 0%;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      background: #0A0A0B;
+      transition: flex-grow 540ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: flex-grow;
+    }
+    .flagship-slice.is-active {
+      flex: 4.8 1 0%;
+    }
+    .flagship-slice img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(0.62) saturate(0.88);
+      transform: scale(1.03);
+      transition: filter 480ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flagship-slice:hover img {
+      filter: brightness(0.82) saturate(0.96);
+    }
+    .flagship-slice.is-active img {
+      filter: brightness(1) saturate(1);
+      transform: scale(1);
+    }
+    .flagship-slice::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 11, 0.78) 0%,
+        rgba(10, 10, 11, 0.42) 14%,
+        rgba(10, 10, 11, 0.14) 30%,
+        rgba(10, 10, 11, 0) 52%
+      );
+    }
+    .flagship-idx {
+      position: absolute;
+      inset-inline-start: 16px;
+      bottom: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.72);
+      font-variant-numeric: slashed-zero tabular-nums;
+      transition: color 300ms ease;
+    }
+    .flagship-slice.is-active .flagship-idx {
+      color: #FFFFFF;
+    }
+    .flagship-idx-dash {
+      display: inline-block;
+      width: 0;
+      height: 1.5px;
+      background: #FFFFFF;
+      opacity: 0;
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    }
+    .flagship-slice.is-active .flagship-idx-dash {
+      width: 18px;
+      opacity: 1;
+    }
+
+    /* Editorial Caption Bar underneath the 4 slices */
+    .flagship-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 20px 8px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 14px;
+    }
+    .flagship-cap-main {
+      min-width: 0;
+    }
+    .flagship-cap-title {
+      margin: 0 0 4px;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    html[dir="rtl"] .flagship-cap-title {
+      font-family: var(--font-arabic-display), var(--font-arabic), serif;
+      letter-spacing: 0;
+    }
+    .flagship-cap-role {
+      display: block;
+      font-size: 13.5px;
+      color: #A1A1A6;
+      font-weight: 400;
+    }
+    .flagship-cap-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .flagship-cap-loc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: #D4D4D8;
+      letter-spacing: 0.04em;
+      font-variant-numeric: slashed-zero tabular-nums;
+      white-space: nowrap;
+    }
+    html[dir="rtl"] .flagship-cap-loc {
+      font-family: var(--font-arabic), serif;
+      letter-spacing: 0;
+    }
+    .flagship-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 0 8px 4px;
+    }
+    .flagship-specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flagship-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 220ms ease, border-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flagship-open-btn:hover {
+      background: #FFFFFF;
+      color: #0A0A0B;
+      border-color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .flagship-slices {
+        height: 400px;
+      }
+      .flagship-caption-bar {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .flagship-cap-meta {
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 640px) {
+      .flagship-stage {
+        padding: 10px;
+        --r-gap: 10px;
+      }
+      .flagship-slices {
+        flex-direction: column;
+        height: 440px;
+        gap: 5px;
+      }
+      .flagship-slice {
+        flex: 0.65 1 0%;
+        width: 100%;
+      }
+      .flagship-slice.is-active {
+        flex: 4.5 1 0%;
+      }
+      .flagship-idx {
+        inset-inline-start: 12px;
+        bottom: 10px;
+        font-size: 11px;
+      }
+    }
+
   </style>
   <meta property="og:url" content="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta property="og:site_name" content="Abdelaziz Osman">
@@ -5900,65 +6125,45 @@ html[dir="rtl"] .lang-toggle {
       <div class="container">
         <h2 class="section-heading" data-i18n="projHeading">Selected Projects</h2>
                 <div class="featured-projects">
-          <div class="projects-grid featured-project-grid">
-<article class="project-card" data-category="towers" data-region="ksa"  tabindex="0" role="button" aria-label="View King Fahd Landmark Towers project details" onclick="openProjectGallery(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(7);}">
-              <div class="project-media">
-                <span class="project-region-badge" data-en="Riyadh, KSA" data-ar="الرياض، السعودية">Riyadh, KSA</span>
-                <img src="assets/web/king_fahd_cam01.webp" alt="King Fahd Landmark Towers" loading="lazy" decoding="async">
+          <div class="flagship-stage" id="flagshipAccordion" role="region" aria-label="Featured Projects Showcase">
+            <div class="flagship-slices">
+              <button type="button" class="flagship-slice is-active" data-slot="0" data-proj-idx="7" aria-expanded="true" aria-label="01 King Fahd Landmark Towers">
+                <img src="assets/web/king_fahd_cam01.webp" alt="King Fahd Landmark Towers" decoding="async">
+                <span class="flagship-idx"><span class="flagship-idx-dash"></span>01</span>
+              </button>
+              <button type="button" class="flagship-slice" data-slot="1" data-proj-idx="1" aria-expanded="false" aria-label="02 Al-Mousa Commercial &amp; Business Complex">
+                <img src="assets/web/image18.jpg" alt="Al-Mousa Commercial &amp; Business Complex" decoding="async">
+                <span class="flagship-idx"><span class="flagship-idx-dash"></span>02</span>
+              </button>
+              <button type="button" class="flagship-slice" data-slot="2" data-proj-idx="0" aria-expanded="false" aria-label="03 Talda Residential Compound">
+                <img src="assets/web/talda_slope.webp" alt="Talda Residential Compound" decoding="async">
+                <span class="flagship-idx"><span class="flagship-idx-dash"></span>03</span>
+              </button>
+              <button type="button" class="flagship-slice" data-slot="3" data-proj-idx="6" aria-expanded="false" aria-label="04 Jazan Sunset Corniche Waterfront">
+                <img src="assets/web/behance-galleries/corniche-photo-00.webp" alt="Jazan Sunset Corniche Waterfront" decoding="async">
+                <span class="flagship-idx"><span class="flagship-idx-dash"></span>04</span>
+              </button>
+            </div>
+
+            <div class="flagship-caption-bar">
+              <div class="flagship-cap-main">
+                <h3 class="flagship-cap-title" id="flagshipTitle">King Fahd Landmark Towers</h3>
+                <span class="flagship-cap-role" id="flagshipRole">Architectural &amp; Facade Design, 3D Visualization</span>
               </div>
-              <div class="project-info">
-                <span class="project-role-text" data-en="Architectural & Facade Design, 3D Visualization" data-ar="تصميم معماري وتطوير واجهات وإظهار 3D">Architectural & Facade Design, 3D Visualization</span>
-                <h3 class="project-title" data-en="King Fahd Landmark Towers" data-ar="أبراج طريق الملك فهد الأيقونية">King Fahd Landmark Towers</h3>
-                <p class="project-summary" data-en="Landmark dual high-rise commercial towers on King Fahd Road characterized by a monumental parabolic sky-atrium, structural sky-bridge gardens, and high-performance solar facade systems." data-ar="معلم معماري شاهق يرتفع على أهم محاور العاصمة الرياض، يتميز بقوس زجاجي بانورامي وجسور مشاة معلقة تربط البرجين بحدائق عمودية تحقق أقصى كفاءة استغلال للرياح والتهوية الطبيعية.">Landmark dual high-rise commercial towers on King Fahd Road characterized by a monumental parabolic sky-atrium, structural sky-bridge gardens, and high-performance solar facade systems.</p>
-                <div class="project-specs">
-                  <div class="spec-block"><span class="spec-label" data-en="Height" data-ar="الارتفاع الإجمالي">Height</span><strong data-en="135m (~32 Lvl)" data-ar="135 متراً (~32 طابقاً)">135m (~32 Lvl)</strong></div><div class="spec-block"><span class="spec-label" data-en="Built-Up" data-ar="المسطحات البنائية">Built-Up</span><strong data-en="85,000 m²" data-ar="85,000 م²">85,000 m²</strong></div><div class="spec-block"><span class="spec-label" data-en="Compliance" data-ar="معايير الكود">Compliance</span><strong data-en="SBC 201 / NFPA" data-ar="كود البناء SBC 201 / NFPA">SBC 201 / NFPA</strong></div>
-                </div>
+              <div class="flagship-cap-meta">
+                <span class="flagship-cap-loc" id="flagshipLoc">01 &nbsp;/&nbsp; Riyadh, KSA</span>
               </div>
-            </article>
-<article class="project-card" data-category="commercial" data-region="ksa"  data-featured="true" tabindex="0" role="button" aria-label="View Al-Mousa Commercial & Business Complex project details" onclick="openProjectGallery(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(1);}">
-              <div class="project-media">
-                <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/image18.jpg" alt="Al-Mousa Commercial & Business Complex" loading="lazy" decoding="async">
+            </div>
+
+            <div class="flagship-footer-row">
+              <div class="flagship-specs-row" id="flagshipSpecs">
+                <div class="spec-block"><span class="spec-label">Height</span><strong>135m (~32 Lvl)</strong></div>
+                <div class="spec-block"><span class="spec-label">Built-Up</span><strong>85,000 m²</strong></div>
+                <div class="spec-block"><span class="spec-label">Compliance</span><strong>SBC 201 / NFPA</strong></div>
               </div>
-              <div class="project-info">
-                <span class="project-role-text" data-en="Lead Consultant Architect" data-ar="استشاري معماري رئيسي">Lead Consultant Architect</span>
-                <h3 class="project-title" data-en="Al-Mousa Commercial & Business Complex" data-ar="مجمع الموسى التجاري والإداري">Al-Mousa Commercial & Business Complex</h3>
-                <p class="project-summary" data-en="18,600 m² 4-story commercial & business center in Jazan (85 units). Full scope: lead architectural consultancy (facade & layout optimization, MEP coordination, Balady and Civil Defense licensing), executive multi-tenant floorplans, and As-Built/Shop Drawing delivery handover." data-ar="مجمع تجاري ومكتبي بمساحة 18,600 م² بارتفاع 4 طوابق بجازان (85 وحدة). نطاق العمل الشامل: استشاري معماري رئيسي، مراجعة وتطوير التصميم والواجهات الزجاجية، التنسيق الكهروميكانيكي، تراخيص بلدي والدفاع المدني، المخططات التنفيذية، وإجراءات التسليم والتشغيل.">18,600 m² 4-story commercial & business center in Jazan (85 units). Full scope: lead architectural consultancy (facade & layout optimization, MEP coordination, Balady and Civil Defense licensing), executive multi-tenant floorplans, and As-Built/Shop Drawing delivery handover.</p>
-                <div class="project-specs">
-                  <div class="spec-block"><span class="spec-label" data-en="Built-Up" data-ar="المسطحات البنائية">Built-Up</span><strong data-en="18,600 m²" data-ar="18,600 م²">18,600 m²</strong></div><div class="spec-block"><span class="spec-label" data-en="Levels" data-ar="عدد الأدوار">Levels</span><strong data-en="4 Floors" data-ar="4 طوابق">4 Floors</strong></div><div class="spec-block"><span class="spec-label" data-en="Capacity" data-ar="الوحدات التأجيرية">Capacity</span><strong data-en="85 Units" data-ar="85 وحدة">85 Units</strong></div>
-                </div>
-              </div>
-            </article>
-<article class="project-card" data-category="masterplan" data-region="egypt"  data-featured="true" tabindex="0" role="button" aria-label="View Talda Residential Compound project details" onclick="openProjectGallery(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(0);}">
-              <div class="project-media">
-                <span class="project-region-badge" data-en="Mostakbal City, Egypt" data-ar="مستقبل سيتي، مصر">Mostakbal City, Egypt</span>
-                <img src="assets/web/talda_slope.webp" alt="Talda Residential Compound" loading="lazy" decoding="async">
-              </div>
-              <div class="project-info">
-                <span class="project-role-text" data-en="Lead Architect & Master Planner" data-ar="كبير المعماريين ومخطط عام المشروع">Lead Architect & Master Planner</span>
-                <h3 class="project-title" data-en="Talda Residential Compound" data-ar="كمبوند تالدا السكني">Talda Residential Compound</h3>
-                <p class="project-summary" data-en="30-feddan (126,000 m²) master-planned residential community in Mostakbal City developed by HDP. Features cascading terraced architecture, 80% green landscapes and water channels, 11 G+5 residential buildings (~600 apartments), 140 townhomes, 1,900 m² clubhouse, commercial strip, and 4K walkthrough animation." data-ar="مجتمع سكني متكامل على مساحة 30 فداناً (126,000 م²) بمستقبل سيتي لصالح شركة HDP (بنك التعمير والإسكان). عمارة سكنية مدرجة، 80% مسطحات خضراء ومائية، 11 عمارة G+5 تضم 600 شقة، و140 تاون هاوس، وكلوب هاوس بمساحة 1,900 م²، ومول تجاري، وإخراج سينمائي 4K.">30-feddan (126,000 m²) master-planned residential community in Mostakbal City developed by HDP. Features cascading terraced architecture, 80% green landscapes and water channels, 11 G+5 residential buildings (~600 apartments), 140 townhomes, 1,900 m² clubhouse, commercial strip, and 4K walkthrough animation.</p>
-                <div class="project-specs">
-                  <div class="spec-block"><span class="spec-label" data-en="Masterplan Area" data-ar="مساحة المخطط">Masterplan Area</span><strong data-en="30 Feddans (~126,000 m²)" data-ar="30 فداناً (~126,000 م²)">30 Feddans (~126,000 m²)</strong></div><div class="spec-block"><span class="spec-label" data-en="Landscape Ratio" data-ar="المسطحات الخضراء">Landscape Ratio</span><strong data-en="80% Open Space / Riverways" data-ar="80% مساحات مفتوحة وممرات مائية">80% Open Space / Riverways</strong></div><div class="spec-block"><span class="spec-label" data-en="Residential Units" data-ar="الوحدات السكنية">Residential Units</span><strong data-en="~740 Units (600 Apts + 140 TH)" data-ar="~740 وحدة (600 شقة + 140 تاون هاوس)">~740 Units (600 Apts + 140 TH)</strong></div>
-                </div>
-              </div>
-            </article>
-<article class="project-card" data-category="masterplan" data-region="ksa"  data-featured="true" tabindex="0" role="button" aria-label="View Jazan Sunset Corniche Waterfront project details" onclick="openProjectGallery(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectGallery(6);}">
-              <div class="project-media">
-                <span class="project-region-badge" data-en="Jazan, KSA" data-ar="جازان، السعودية">Jazan, KSA</span>
-                <img src="assets/web/behance-galleries/corniche-photo-00.webp" alt="Jazan Sunset Corniche Waterfront" loading="lazy" decoding="async">
-              </div>
-              <div class="project-info">
-                <span class="project-role-text" data-en="PMC Lead Consultant & Urban Designer" data-ar="استشاري إدارة المشاريع (PMC) ومصمم حضري">PMC Lead Consultant & Urban Designer</span>
-                <h3 class="project-title" data-en="Jazan Sunset Corniche Waterfront" data-ar="مشروع كورنيش الغروب والواجهة البحرية بجازان">Jazan Sunset Corniche Waterfront</h3>
-                <p class="project-summary" data-en="3.2-kilometer civic waterfront promenade in Jazan (68,000 m² open space). Integrated scope: PMC leadership (field supervision, QA/QC, compliance over 3.2 km), urban & landscape design (bike tracks, kinetic wind-resistant canopies, civic kiosks), contractor management, and operational handover." data-ar="كورنيش الواجهة البحرية الاستراتيجية بجازان بطول 3.2 كم (68,000 م² مسطحات مفتوحة). نطاق العمل المتكامل: قيادة استشارات إدارة المشاريع (PMC)، الإشراف الميداني وضمان الجودة، التصميم والتطوير الحضري، المظلات المقاومة للرياح، مسارات الدراجات، إدارة المقاولين والتسليم التشغيلي.">3.2-kilometer civic waterfront promenade in Jazan (68,000 m² open space). Integrated scope: PMC leadership (field supervision, QA/QC, compliance over 3.2 km), urban & landscape design (bike tracks, kinetic wind-resistant canopies, civic kiosks), contractor management, and operational handover.</p>
-                <div class="project-specs">
-                  <div class="spec-block"><span class="spec-label" data-en="Length" data-ar="طول الواجهة">Length</span><strong data-en="3.2 Kilometers" data-ar="3.2 كيلومتر">3.2 Kilometers</strong></div><div class="spec-block"><span class="spec-label" data-en="Footprint" data-ar="المساحة المفتوحة">Footprint</span><strong data-en="68,000 m²" data-ar="68,000 م²">68,000 m²</strong></div><div class="spec-block"><span class="spec-label" data-en="Shading" data-ar="المظلات الذكية">Shading</span><strong data-en="Aerodynamic Canopies" data-ar="مظلات انسيابية ديناميكية">Aerodynamic Canopies</strong></div>
-                </div>
-              </div>
-            </article>
-          
-</div>
+              <button type="button" class="flagship-open-btn" id="flagshipOpenBtn">Open Gallery ↗</button>
+            </div>
+          </div>
         </div>
         <details class="project-archive">
         <summary data-i18n="archiveSummary">Explore More Projects</summary>
@@ -9702,6 +9907,143 @@ modal.addEventListener('keydown', e => {
     });
   }, { threshold: 0.25, rootMargin: '0px 0px -20px 0px' });
   headings.forEach(function(h) { lio.observe(h); });
+})();
+
+
+(function initFlagshipAccordion() {
+  const root = document.getElementById('flagshipAccordion');
+  if (!root) return;
+
+  const FLAGSHIPS = [
+    {
+      num: '01',
+      projIdx: 7,
+      titleEn: 'King Fahd Landmark Towers',
+      titleAr: 'أبراج طريق الملك فهد الأيقونية',
+      roleEn: 'Architectural & Facade Design, 3D Visualization',
+      roleAr: 'تصميم معماري وتطوير واجهات وإظهار 3D',
+      locEn: 'Riyadh, Saudi Arabia',
+      locAr: 'الرياض، السعودية',
+      specs: [
+        { kEn: 'Height', vEn: '135m (~32 Lvl)', kAr: 'الارتفاع الإجمالي', vAr: '135 متراً (~32 طابقاً)' },
+        { kEn: 'Built-Up', vEn: '85,000 m²', kAr: 'المسطحات البنائية', vAr: '85,000 م²' },
+        { kEn: 'Compliance', vEn: 'SBC 201 / NFPA', kAr: 'معايير الكود', vAr: 'كود البناء SBC 201 / NFPA' }
+      ]
+    },
+    {
+      num: '02',
+      projIdx: 1,
+      titleEn: 'Al-Mousa Commercial & Business Complex',
+      titleAr: 'مجمع الموسى التجاري والإداري',
+      roleEn: 'Lead Consultant Architect',
+      roleAr: 'استشاري معماري رئيسي',
+      locEn: 'Jazan, Saudi Arabia',
+      locAr: 'جازان، السعودية',
+      specs: [
+        { kEn: 'Built-Up', vEn: '18,600 m²', kAr: 'المسطحات البنائية', vAr: '18,600 م²' },
+        { kEn: 'Levels', vEn: '4 Floors', kAr: 'عدد الأدوار', vAr: '4 طوابق' },
+        { kEn: 'Capacity', vEn: '85 Units', kAr: 'الوحدات التأجيرية', vAr: '85 وحدة' }
+      ]
+    },
+    {
+      num: '03',
+      projIdx: 0,
+      titleEn: 'Talda Residential Compound',
+      titleAr: 'كمبوند تالدا السكني',
+      roleEn: 'Lead Architect & Master Planner',
+      roleAr: 'كبير المعماريين ومخطط عام المشروع',
+      locEn: 'Mostakbal City, Egypt',
+      locAr: 'مستقبل سيتي، مصر',
+      specs: [
+        { kEn: 'Masterplan Area', vEn: '30 Feddans (~126,000 m²)', kAr: 'مساحة المخطط', vAr: '30 فداناً (~126,000 م²)' },
+        { kEn: 'Landscape Ratio', vEn: '80% Open Space / Riverways', kAr: 'المسطحات الخضراء', vAr: '80% مساحات مفتوحة وممرات مائية' },
+        { kEn: 'Residential Units', vEn: '~740 Units (600 Apts + 140 TH)', kAr: 'الوحدات السكنية', vAr: '~740 وحدة (600 شقة + 140 تاون هاوس)' }
+      ]
+    },
+    {
+      num: '04',
+      projIdx: 6,
+      titleEn: 'Jazan Sunset Corniche Waterfront',
+      titleAr: 'مشروع كورنيش الغروب والواجهة البحرية بجازان',
+      roleEn: 'PMC Lead Consultant & Urban Designer',
+      roleAr: 'استشاري إدارة المشاريع (PMC) ومصمم حضري',
+      locEn: 'Jazan, Saudi Arabia',
+      locAr: 'جازان، السعودية',
+      specs: [
+        { kEn: 'Length', vEn: '3.2 Kilometers', kAr: 'طول الواجهة', vAr: '3.2 كيلومتر' },
+        { kEn: 'Footprint', vEn: '68,000 m²', kAr: 'المساحة المفتوحة', vAr: '68,000 م²' },
+        { kEn: 'Shading', vEn: 'Aerodynamic Canopies', kAr: 'المظلات الذكية', vAr: 'مظلات انسيابية ديناميكية' }
+      ]
+    }
+  ];
+
+  const slices = Array.from(root.querySelectorAll('.flagship-slice'));
+  const titleEl = document.getElementById('flagshipTitle');
+  const roleEl = document.getElementById('flagshipRole');
+  const locEl = document.getElementById('flagshipLoc');
+  const specsEl = document.getElementById('flagshipSpecs');
+  const openBtn = document.getElementById('flagshipOpenBtn');
+  let activeSlot = 0;
+
+  function renderSlot(slot) {
+    activeSlot = slot;
+    const item = FLAGSHIPS[slot];
+    const isAr = document.documentElement.lang === 'ar';
+
+    slices.forEach(function(btn, i) {
+      const active = i === slot;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+
+    titleEl.textContent = isAr ? item.titleAr : item.titleEn;
+    roleEl.textContent = isAr ? item.roleAr : item.roleEn;
+    locEl.textContent = item.num + '  /  ' + (isAr ? item.locAr : item.locEn);
+    openBtn.textContent = isAr ? 'افتح معرض المشروع ↗' : 'Open Gallery ↗';
+
+    specsEl.replaceChildren();
+    item.specs.forEach(function(sp) {
+      const div = document.createElement('div');
+      div.className = 'spec-block';
+      const lbl = document.createElement('span');
+      lbl.className = 'spec-label';
+      lbl.textContent = isAr ? sp.kAr : sp.kEn;
+      const val = document.createElement('strong');
+      val.textContent = isAr ? sp.vAr : sp.vEn;
+      div.append(lbl, val);
+      specsEl.appendChild(div);
+    });
+  }
+
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  slices.forEach(function(btn, i) {
+    if (finePointer) {
+      btn.addEventListener('pointerenter', function() {
+        if (activeSlot !== i) renderSlot(i);
+      });
+    }
+    btn.addEventListener('click', function() {
+      if (activeSlot === i) {
+        if (typeof openProjectGallery === 'function') openProjectGallery(FLAGSHIPS[i].projIdx);
+      } else {
+        renderSlot(i);
+      }
+    });
+  });
+
+  openBtn.addEventListener('click', function() {
+    if (typeof openProjectGallery === 'function') openProjectGallery(FLAGSHIPS[activeSlot].projIdx);
+  });
+
+  // Sync when language switches
+  if (typeof window.applyLanguage === 'function') {
+    const _prevApply = window.applyLanguage;
+    window.applyLanguage = function(lang) {
+      _prevApply(lang);
+      renderSlot(activeSlot);
+    };
+  }
+  renderSlot(0);
 })();
 
 </script>

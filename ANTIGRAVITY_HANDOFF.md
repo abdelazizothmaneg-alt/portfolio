@@ -815,3 +815,8 @@ Promoted the approved 4-Panel Expanding Architectural Accordion showcase (`#flag
    - Replaced the plain text `<summary>` line with an elevated monochrome showcase card (`archive-trigger-card`) featuring a `COMPLETE ARCHIVE · 24 ADDITIONAL WORKS` eyebrow, typology summary, 5-photo overlapping architectural thumbnail fan (that gently spreads on hover) + `+19` tile, and a high-contrast `Open Archive +` / `Hide Archive ×` pill button (full EN/AR RTL parity).
 
 **Changed files:** `index.html`, `index-demo.html`, `ANTIGRAVITY_HANDOFF.md` (100% SHA-256 parity between `D:\_Course\PORTFOLIO` and `D:\_Course\PORTFOLIO_DEPLOY`).
+
+
+## 2026-12-24 — Temporarily Hid Al Hada Luxury Gated Community
+
+**Summary:** Temporarily commented out the `Al Hada Luxury Gated Community` project card (`<!-- TEMP_HIDDEN_AL_HADA_CARD -->`) and its Career History evidence button (`<!-- TEMP_HIDDEN_AL_HADA_LINK -->`) across `index.html` and `index-demo.html`, keeping its `projectsData` entry intact for instant restoration later without shifting any other project indices. Updated archive trigger counts (`23` / `+18`) and related case studies count (`4`).

@@ -10393,13 +10393,7 @@ modal.addEventListener('keydown', e => {
     });
   }
 
-  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   slices.forEach(function(btn, i) {
-    if (finePointer) {
-      btn.addEventListener('pointerenter', function() {
-        if (activeSlot !== i) renderSlot(i);
-      });
-    }
     btn.addEventListener('click', function() {
       if (activeSlot === i) {
         if (typeof openProjectGallery === 'function') openProjectGallery(FLAGSHIPS[i].projIdx);
@@ -10476,14 +10470,6 @@ modal.addEventListener('keydown', e => {
 
         btn.append(img, badge);
 
-        if (finePointer) {
-          btn.addEventListener('pointerenter', function() {
-            const idx = parseInt(btn.dataset.imgIdx, 10);
-            if (idx !== currentImgIdx && typeof selectModalImage === 'function') {
-              selectModalImage(idx);
-            }
-          });
-        }
         btn.addEventListener('click', function() {
           const idx = parseInt(btn.dataset.imgIdx, 10);
           if (idx === currentImgIdx) {
@@ -10505,8 +10491,8 @@ modal.addEventListener('keydown', e => {
 
     if (zoomHint) {
       zoomHint.textContent = (document.documentElement.lang === 'ar')
-        ? 'مرّر الماوس للتمدد · اضغط على الصورة لملء الإطار'
-        : 'Hover slices to expand · Click active to fill frame';
+        ? 'اضغط على أي شريحة للتبديل · اضغط على الصورة لملء الإطار'
+        : 'Click any slice to switch · Click active to fill frame';
     }
   }
 

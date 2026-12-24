@@ -6168,12 +6168,13 @@ html[dir="rtl"] .lang-toggle {
       filter: brightness(0.84) saturate(0.96);
     }
     .modal-acc-slice.is-active img {
+      object-fit: contain;
+      background: #0A0A0B;
       filter: brightness(1) saturate(1);
       transform: scale(1);
     }
     .modal-acc-slice.is-active.is-contain img {
-      object-fit: contain;
-      background: #0A0A0B;
+      object-fit: cover;
     }
     .modal-acc-slice::after {
       content: "";
@@ -10504,8 +10505,8 @@ modal.addEventListener('keydown', e => {
 
     if (zoomHint) {
       zoomHint.textContent = (document.documentElement.lang === 'ar')
-        ? 'مرّر الماوس للتمدد · اضغط على الصورة لتكبير كامل الإطار'
-        : 'Hover slices to expand · Click active to fit full image';
+        ? 'مرّر الماوس للتمدد · اضغط على الصورة لملء الإطار'
+        : 'Hover slices to expand · Click active to fill frame';
     }
   }
 

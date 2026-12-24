@@ -802,3 +802,16 @@ Promoted the approved 4-Panel Expanding Architectural Accordion showcase (`#flag
 
 **Changed files:** `index.html`, `index-demo.html`, `ANTIGRAVITY_HANDOFF.md` (100% SHA-256 parity between `D:\_Course\PORTFOLIO` and `D:\_Course\PORTFOLIO_DEPLOY`).
 **Verification:** `node --check` passed on all inline scripts; SHA-256 parity verified; deployed via GitHub Actions to `https://abdelazizothmaneg-alt.github.io/portfolio/`.
+
+
+## 2026-12-24 — Modal Proportions/Alignment + Attractive Archive Showcase Trigger
+
+**Summary:**
+1. **Modal Proportions & Architectural Alignment (`#projectModal`)**:
+   - Refined split to `minmax(330px, 390px) minmax(0, 1fr)` (~35% / 65%) with a subtle vertical architectural divider (`1px solid rgba(255,255,255,0.08)`).
+   - Upgraded `fitActiveSliceWidth` to dynamically adjust **both** stage height (`--stage-h`) and active slice width (`--active-w`) from each image's natural aspect ratio, eliminating black letterboxing on panoramic renders (e.g., Al-Mousa) and pillarboxes on portrait renders (e.g., King Fahd Towers).
+   - Aligned top and bottom datum lines across both columns (gallery footer `< 1 / 5 >` sits on the exact horizontal baseline of the equal-width 2-column CTA buttons).
+2. **Attractive `Explore More Projects` Archive Showcase Card**:
+   - Replaced the plain text `<summary>` line with an elevated monochrome showcase card (`archive-trigger-card`) featuring a `COMPLETE ARCHIVE · 24 ADDITIONAL WORKS` eyebrow, typology summary, 5-photo overlapping architectural thumbnail fan (that gently spreads on hover) + `+19` tile, and a high-contrast `Open Archive +` / `Hide Archive ×` pill button (full EN/AR RTL parity).
+
+**Changed files:** `index.html`, `index-demo.html`, `ANTIGRAVITY_HANDOFF.md` (100% SHA-256 parity between `D:\_Course\PORTFOLIO` and `D:\_Course\PORTFOLIO_DEPLOY`).

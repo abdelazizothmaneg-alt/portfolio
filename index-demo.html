@@ -6566,6 +6566,321 @@ html[dir="rtl"] .lang-toggle {
       }
     }
 
+
+    /* ============================================================
+       APPROVED UPGRADES: SCALE RULER + IMPACT BENTO + CONTACT COPY
+       Pure Neutral Carbon Monochrome (#0A0A0B / #121214 / #FFFFFF)
+       Original Fonts ONLY (SF Pro LTR / Thmanyah Serif RTL)
+       ============================================================ */
+    :root {
+      --ao-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html:not([dir="rtl"]):not([lang="ar"]) .ao-bento-value {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+    }
+    .ao-bento-code {
+      font-family: var(--font-mono);
+      font-variant-numeric: slashed-zero tabular-nums;
+    }
+
+    /* Strict Thmanyah Serif enforcement for ALL Arabic (RTL) */
+    html[dir="rtl"] .brand-name,
+    html[lang="ar"] .brand-name {
+      background: transparent !important;
+      background-color: transparent !important;
+      font-family: 'Thmanyah Serif Display', 'Thmanyah Serif Text', serif !important;
+      letter-spacing: 0 !important;
+    }
+    html[dir="rtl"] .brand-name,
+    html[dir="rtl"] .hero-name,
+    html[dir="rtl"] .section-heading,
+    html[dir="rtl"] .project-title,
+    html[dir="rtl"] .flagship-title,
+    html[dir="rtl"] .modal-title,
+    html[dir="rtl"] .inquiry-title,
+    html[dir="rtl"] .ao-bento-value,
+    html[lang="ar"] .hero-name,
+    html[lang="ar"] .section-heading,
+    html[lang="ar"] .project-title,
+    html[lang="ar"] .flagship-title,
+    html[lang="ar"] .modal-title,
+    html[lang="ar"] .inquiry-title,
+    html[lang="ar"] .ao-bento-value {
+      font-family: 'Thmanyah Serif Display', 'Thmanyah Serif Text', serif !important;
+      letter-spacing: 0 !important;
+    }
+    html[dir="rtl"] .brand-subtitle,
+    html[dir="rtl"] .hero-bio,
+    html[dir="rtl"] .section-lead,
+    html[dir="rtl"] .project-summary,
+    html[dir="rtl"] .ao-bento-code,
+    html[dir="rtl"] .ao-bento-label,
+    html[dir="rtl"] .ao-bento-baseline,
+    html[dir="rtl"] .ao-bento-detail > span,
+    html[dir="rtl"] .ao-availability-pill,
+    html[dir="rtl"] .ao-copy-btn,
+    html[dir="rtl"] .archive-trigger-eyebrow,
+    html[dir="rtl"] .modal-zoom-hint,
+    html[lang="ar"] .brand-subtitle,
+    html[lang="ar"] .hero-bio,
+    html[lang="ar"] .section-lead,
+    html[lang="ar"] .project-summary,
+    html[lang="ar"] .ao-bento-code,
+    html[lang="ar"] .ao-bento-label,
+    html[lang="ar"] .ao-bento-baseline,
+    html[lang="ar"] .ao-bento-detail > span,
+    html[lang="ar"] .ao-availability-pill,
+    html[lang="ar"] .ao-copy-btn,
+    html[lang="ar"] .archive-trigger-eyebrow,
+    html[lang="ar"] .modal-zoom-hint {
+      font-family: 'Thmanyah Serif Text', 'Thmanyah Serif Display', serif !important;
+      letter-spacing: 0 !important;
+    }
+    html[dir="rtl"] .section-lead,
+    html[lang="ar"] .section-lead {
+      max-width: 100% !important;
+      text-wrap: pretty;
+    }
+
+    /* Top Architectural Scale Ruler (Scroll Progress Bar) */
+    .ao-scale-ruler {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .ao-scale-ruler-fill {
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    html[dir="rtl"] .ao-scale-ruler-fill {
+      transform-origin: right center;
+    }
+
+    /* Bencho Architectural Impact Bento Strip */
+    .ao-impact-section {
+      padding: 28px 0 12px !important;
+      position: relative;
+      z-index: 2;
+    }
+    .ao-bento-shell {
+      --r-outer: 20px;
+      --r-border: 1px;
+      --r-gap: 7px;
+      --r-inner: max(calc(var(--r-outer) / 2), calc(var(--r-outer) - var(--r-border) - var(--r-gap)));
+      padding: var(--r-gap);
+      border-radius: var(--r-outer);
+      background: rgba(255, 255, 255, 0.02);
+      border: var(--r-border) solid rgba(255, 255, 255, 0.09);
+    }
+    .ao-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ao-bento-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 176px;
+      padding: 18px 20px;
+      border-radius: var(--r-inner);
+      background: #121214;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: start;
+      color: #FFFFFF;
+      font-family: inherit;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background 240ms var(--ao-ease), border-color 240ms var(--ao-ease), transform 240ms var(--ao-ease);
+    }
+    .ao-bento-card:hover,
+    .ao-bento-card.is-expanded {
+      background: #1A1A1D;
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+    .ao-bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ao-bento-code {
+      font-size: 11px;
+      color: #71717A;
+      letter-spacing: 0.06em;
+    }
+    .ao-bento-plus {
+      width: 22px;
+      height: 22px;
+      border-radius: 980px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #A1A1A6;
+      flex-shrink: 0;
+      transition: transform 280ms var(--ao-ease), background 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+    .ao-bento-card:hover .ao-bento-plus,
+    .ao-bento-card.is-expanded .ao-bento-plus {
+      background: #FFFFFF;
+      color: #0A0A0B;
+      border-color: #FFFFFF;
+    }
+    .ao-bento-card.is-expanded .ao-bento-plus {
+      transform: rotate(45deg);
+    }
+    .ao-bento-metric-wrap {
+      margin: 14px 0 6px;
+    }
+    .ao-bento-value {
+      display: block;
+      font-size: clamp(26px, 2.7vw, 34px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #FFFFFF;
+      font-variant-numeric: slashed-zero tabular-nums;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+    html[dir="rtl"] .ao-bento-value,
+    html[lang="ar"] .ao-bento-value {
+      direction: rtl;
+      text-align: right;
+    }
+    .ao-bento-label {
+      display: block;
+      margin-top: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #A1A1A6;
+    }
+    .ao-bento-baseline {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #A1A1A6;
+      transition: color 220ms ease;
+    }
+    .ao-bento-card:hover .ao-bento-baseline,
+    .ao-bento-card.is-expanded .ao-bento-baseline {
+      color: #E4E4E7;
+    }
+    .ao-bento-detail {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms var(--ao-ease);
+    }
+    .ao-bento-card.is-expanded .ao-bento-detail {
+      grid-template-rows: 1fr;
+    }
+    .ao-bento-detail > span {
+      overflow: hidden;
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #8E8E93;
+      padding-top: 0;
+      transition: padding-top 300ms var(--ao-ease);
+    }
+    .ao-bento-card.is-expanded .ao-bento-detail > span {
+      padding-top: 8px;
+    }
+
+    /* Executive Contact Availability Pill + One-Click Copy */
+    .ao-availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+      border-radius: 980px;
+      background: #1A1A1D;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .ao-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
+      animation: aoMonoPulse 2.4s ease-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes aoMonoPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+    .ao-tile-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ao-copy-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #1A1A1D;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 980px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 180ms var(--ao-ease), color 180ms var(--ao-ease), border-color 180ms var(--ao-ease), transform 140ms ease;
+    }
+    .ao-copy-btn:hover,
+    .ao-copy-btn.is-copied {
+      background: #FFFFFF;
+      color: #0A0A0B;
+      border-color: #FFFFFF;
+    }
+    .ao-copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 960px) {
+      .ao-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .ao-bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .ao-bento-card {
+        min-height: 152px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ao-pulse-dot { animation: none; }
+      .ao-scale-ruler-fill { transition: none; }
+    }
+
   </style>
   <meta property="og:url" content="https://abdelazizothmaneg-alt.github.io/portfolio/">
   <meta property="og:site_name" content="Abdelaziz Osman">
@@ -6574,6 +6889,7 @@ html[dir="rtl"] .lang-toggle {
   <meta name="twitter:image:alt" content="Abdelaziz Osman — Architecture · PMC · BIM on the portfolio topographic contour background">
 </head>
 <body>
+  <div class="ao-scale-ruler" aria-hidden="true"><div class="ao-scale-ruler-fill" id="aoScaleRulerFill"></div></div>
   <!-- Generative Topographic Contours Background -->
   <canvas id="genArtBg"></canvas><!-- Reading / Scroll Progress Bar -->
   <div class="scroll-progress-bar" id="scrollProgress"></div>
@@ -6677,6 +6993,75 @@ html[dir="rtl"] .lang-toggle {
 
     
     
+
+    <!-- Architectural Impact Bento Strip -->
+    <section id="impact" class="ao-impact-section" aria-label="Key architectural impact metrics">
+      <div class="container">
+        <div class="ao-bento-shell">
+          <div class="ao-bento-grid">
+            <button type="button" class="ao-bento-card" onclick="aoToggleBento(this)" aria-expanded="false">
+              <div class="ao-bento-top">
+                <span class="ao-bento-code" data-en="KPI — 01" data-ar="مؤشر — ٠١">KPI — 01</span>
+                <span class="ao-bento-plus" aria-hidden="true">+</span>
+              </div>
+              <div class="ao-bento-metric-wrap">
+                <span class="ao-bento-value" data-ao-count="12" data-ao-prefix="" data-ao-suffix="+" data-ao-prefix-ar="" data-ao-suffix-ar="+">12+</span>
+                <span class="ao-bento-label" data-en="Years Experience" data-ar="سنوات الخبرة">Years Experience</span>
+              </div>
+              <div class="ao-bento-baseline" data-en="2014 – 2026 across Saudi Arabia &amp; Egypt" data-ar="٢٠١٤ – ٢٠٢٦ في السعودية ومصر">2014 – 2026 across Saudi Arabia &amp; Egypt</div>
+              <div class="ao-bento-detail">
+                <span data-en="Lead Architect · PMC · BIM Specialist" data-ar="قائد فريق معماري · إدارة مشاريع · نمذجة معلومات البناء">Lead Architect · PMC · BIM Specialist</span>
+              </div>
+            </button>
+
+            <button type="button" class="ao-bento-card" onclick="aoToggleBento(this)" aria-expanded="false">
+              <div class="ao-bento-top">
+                <span class="ao-bento-code" data-en="KPI — 02" data-ar="مؤشر — ٠٢">KPI — 02</span>
+                <span class="ao-bento-plus" aria-hidden="true">+</span>
+              </div>
+              <div class="ao-bento-metric-wrap">
+                <span class="ao-bento-value" data-ao-count="350000" data-ao-prefix="" data-ao-suffix="+ m²" data-ao-prefix-ar="" data-ao-suffix-ar="+ م٢">350,000+ m²</span>
+                <span class="ao-bento-label" data-en="Built-Up Area Delivered" data-ar="مساحات بنائية مُسلّمة">Built-Up Area Delivered</span>
+              </div>
+              <div class="ao-bento-baseline" data-en="High-rise towers, waterfronts &amp; gated communities" data-ar="أبراج، واجهات بحرية، ومجمعات سكنية">High-rise towers, waterfronts &amp; gated communities</div>
+              <div class="ao-bento-detail">
+                <span data-en="Federated LOD 350 Revit coordination" data-ar="تنسيق نمذجة معلومات البناء بمستوى تفصيل ٣٥٠">Federated LOD 350 Revit coordination</span>
+              </div>
+            </button>
+
+            <button type="button" class="ao-bento-card" onclick="aoToggleBento(this)" aria-expanded="false">
+              <div class="ao-bento-top">
+                <span class="ao-bento-code" data-en="KPI — 03" data-ar="مؤشر — ٠٣">KPI — 03</span>
+                <span class="ao-bento-plus" aria-hidden="true">+</span>
+              </div>
+              <div class="ao-bento-metric-wrap">
+                <span class="ao-bento-value" data-ao-count="500" data-ao-prefix="+" data-ao-suffix="M SAR" data-ao-prefix-ar="" data-ao-suffix-ar="+ مليون ريال">+500M SAR</span>
+                <span class="ao-bento-label" data-en="Managed Asset Value" data-ar="قيمة الأصول المُدارة">Managed Asset Value</span>
+              </div>
+              <div class="ao-bento-baseline" data-en="Commercial hubs, retail strips &amp; luxury residences" data-ar="مجمعات تجارية، ستريب مول، وفلل فاخرة">Commercial hubs, retail strips &amp; luxury residences</div>
+              <div class="ao-bento-detail">
+                <span data-en="15% faster handover on fast-track retail" data-ar="تسريع التسليم ١٥٪ في مشاريع التجزئة">15% faster handover on fast-track retail</span>
+              </div>
+            </button>
+
+            <button type="button" class="ao-bento-card" onclick="aoToggleBento(this)" aria-expanded="false">
+              <div class="ao-bento-top">
+                <span class="ao-bento-code" data-en="KPI — 04" data-ar="مؤشر — ٠٤">KPI — 04</span>
+                <span class="ao-bento-plus" aria-hidden="true">+</span>
+              </div>
+              <div class="ao-bento-metric-wrap">
+                <span class="ao-bento-value" data-ao-count="100" data-ao-prefix="" data-ao-suffix="%" data-ao-prefix-ar="" data-ao-suffix-ar="٪">100%</span>
+                <span class="ao-bento-label" data-en="First-Pass Compliance" data-ar="موافقة من أول مرة">First-Pass Compliance</span>
+              </div>
+              <div class="ao-bento-baseline" data-en="14 Balady &amp; Salamah permits (2024 – 2026)" data-ar="١٤ ترخيصاً من بلدي وسلامة (٢٠٢٤ – ٢٠٢٦)">14 Balady &amp; Salamah permits (2024 – 2026)</div>
+              <div class="ao-bento-detail">
+                <span data-en="SBC 201 / 801 Fire &amp; NFPA 101 verified" data-ar="مطابقة كود البناء السعودي ٢٠١ / ٨٠١ وكود السلامة ١٠١">SBC 201 / 801 Fire &amp; NFPA 101 verified</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Strategic Advisory & Technical Capabilities -->
     <section id="expertise" >
@@ -7275,7 +7660,10 @@ TEMP_HIDDEN_AL_HADA_CARD -->
       <div class="container">
         <div class="inquiry-card">
           <div class="inquiry-header">
-            
+            <span class="ao-availability-pill">
+              <span class="ao-pulse-dot" aria-hidden="true"></span>
+              <span data-en="Open for PMC &amp; Architectural Advisory" data-ar="متاح للاستشارات المعمارية وإدارة المشاريع">Open for PMC &amp; Architectural Advisory</span>
+            </span>
             <h2 class="inquiry-title" data-i18n="inquiryTitle">Let’s explore how we can work together.</h2>
             <p class="inquiry-lead" data-i18n="inquiryLead">Open to architectural design, engineering consultancy and project management opportunities across Saudi Arabia and Egypt.</p>
           </div>
@@ -7285,7 +7673,10 @@ TEMP_HIDDEN_AL_HADA_CARD -->
             <a class="inquiry-tile" href="https://wa.me/966501255227" target="_blank" rel="noopener">
               <div class="inquiry-tile-top">
                 <span class="inquiry-tile-label" data-i18n="inquiryWaLabel">Direct WhatsApp</span>
-                <span class="inquiry-tile-arrow">↗</span>
+                <span class="ao-tile-actions">
+                  <button type="button" class="ao-copy-btn" onclick="aoCopyContact(event, '+966 50 125 5227', this)" data-en="Copy" data-ar="نسخ">Copy</button>
+                  <span class="inquiry-tile-arrow">↗</span>
+                </span>
               </div>
               <div class="inquiry-tile-value">+966 50 125 5227</div>
               <div class="inquiry-tile-sub" data-i18n="inquiryWaSub">Jazan, KSA &bull; Al-Mahalla Al-Kubra, Egypt</div>
@@ -7295,7 +7686,10 @@ TEMP_HIDDEN_AL_HADA_CARD -->
             <a class="inquiry-tile" href="mailto:aothman.ksa@gmail.com?subject=Architectural%20Inquiry%20-%20Abdelaziz%20Osman">
               <div class="inquiry-tile-top">
                 <span class="inquiry-tile-label" data-i18n="inquiryMailLabel">Executive Email</span>
-                <span class="inquiry-tile-arrow">↗</span>
+                <span class="ao-tile-actions">
+                  <button type="button" class="ao-copy-btn" onclick="aoCopyContact(event, 'aothman.ksa@gmail.com', this)" data-en="Copy" data-ar="نسخ">Copy</button>
+                  <span class="inquiry-tile-arrow">↗</span>
+                </span>
               </div>
               <div class="inquiry-tile-value">aothman.ksa@gmail.com</div>
               <div class="inquiry-tile-sub" data-i18n="inquiryMailSub">Direct client &amp; consultant inquiries</div>
@@ -10911,5 +11305,144 @@ modal.addEventListener('keydown', e => {
 })();
 
 </script>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const rulerFill = document.getElementById('aoScaleRulerFill');
+
+      window.aoToggleBento = function (card) {
+        const expanded = card.classList.toggle('is-expanded');
+        card.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      };
+
+      window.aoCopyContact = function (event, text, btn) {
+        event.preventDefault();
+        event.stopPropagation();
+        const isAr = html.getAttribute('lang') === 'ar' || html.getAttribute('dir') === 'rtl';
+        const doneText = isAr ? 'تم النسخ ✓' : 'Copied ✓';
+
+        function flash() {
+          btn.classList.add('is-copied');
+          btn.textContent = doneText;
+          clearTimeout(btn._aoTimer);
+          btn._aoTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            const nowAr = html.getAttribute('lang') === 'ar' || html.getAttribute('dir') === 'rtl';
+            btn.textContent = nowAr ? btn.getAttribute('data-ar') : btn.getAttribute('data-en');
+          }, 1800);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(flash).catch(function () {
+            fallbackCopy(text);
+            flash();
+          });
+        } else {
+          fallbackCopy(text);
+          flash();
+        }
+      };
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function toArabicDigits(str) {
+        const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        return String(str).replace(/[0-9]/g, function (d) { return map[d]; }).replace(/,/g, '٬');
+      }
+
+      function formatKpi(el, val, isAr) {
+        const numStr = Math.round(val).toLocaleString('en-US');
+        if (isAr) {
+          const pAr = el.getAttribute('data-ao-prefix-ar') || '';
+          const sAr = el.getAttribute('data-ao-suffix-ar') || '';
+          return pAr + toArabicDigits(numStr) + sAr;
+        }
+        const pEn = el.getAttribute('data-ao-prefix') || '';
+        const sEn = el.getAttribute('data-ao-suffix') || '';
+        return pEn + numStr + sEn;
+      }
+
+      function syncPreviewLang() {
+        const isAr = html.getAttribute('lang') === 'ar' || html.getAttribute('dir') === 'rtl';
+        document.querySelectorAll('#impact [data-en][data-ar], #contact .ao-availability-pill [data-en][data-ar], #contact .ao-copy-btn[data-en][data-ar]').forEach(function (el) {
+          if (el.classList.contains('is-copied')) return;
+          el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+        });
+        document.querySelectorAll('.ao-bento-value[data-ao-count]').forEach(function (el) {
+          const target = parseInt(el.dataset.aoCount, 10);
+          if (!el.dataset.aoAnimating) {
+            el.textContent = formatKpi(el, target, isAr);
+          }
+        });
+      }
+
+      const langObserver = new MutationObserver(syncPreviewLang);
+      langObserver.observe(html, { attributes: true, attributeFilter: ['lang', 'dir'] });
+
+      const countEls = document.querySelectorAll('.ao-bento-value[data-ao-count]');
+      function animateCount(el) {
+        if (el.dataset.aoCounted === '1') return;
+        el.dataset.aoCounted = '1';
+        const target = parseInt(el.dataset.aoCount, 10);
+        const duration = 850;
+        const start = performance.now();
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const nowAr = html.getAttribute('lang') === 'ar' || html.getAttribute('dir') === 'rtl';
+          el.textContent = formatKpi(el, target, nowAr);
+          return;
+        }
+        el.dataset.aoAnimating = '1';
+        function tick(now) {
+          const nowAr = html.getAttribute('lang') === 'ar' || html.getAttribute('dir') === 'rtl';
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = formatKpi(el, target * eased, nowAr);
+          if (p < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            delete el.dataset.aoAnimating;
+            el.textContent = formatKpi(el, target, nowAr);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCount(entry.target);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        countEls.forEach(function (el) { io.observe(el); });
+      } else {
+        countEls.forEach(animateCount);
+      }
+
+      function onScroll() {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.max(0, Math.min(1, window.scrollY / docH));
+        if (rulerFill) rulerFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      syncPreviewLang();
+      onScroll();
+    })();
+  </script>
 </body>
 </html>

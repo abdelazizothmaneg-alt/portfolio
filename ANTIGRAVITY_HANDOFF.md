@@ -820,3 +820,15 @@ Promoted the approved 4-Panel Expanding Architectural Accordion showcase (`#flag
 ## 2026-12-24 — Temporarily Hid Al Hada Luxury Gated Community
 
 **Summary:** Temporarily commented out the `Al Hada Luxury Gated Community` project card (`<!-- TEMP_HIDDEN_AL_HADA_CARD -->`) and its Career History evidence button (`<!-- TEMP_HIDDEN_AL_HADA_LINK -->`) across `index.html` and `index-demo.html`, keeping its `projectsData` entry intact for instant restoration later without shifting any other project indices. Updated archive trigger counts (`23` / `+18`) and related case studies count (`4`).
+
+
+## 2026-12-25 — Published Scale Ruler, Impact Bento & Contact Copy Upgrades (Original Fonts)
+
+**Summary:** Promoted the approved upgrades into production `index.html` and `index-demo.html` (intentionally omitting the bottom floating section spy pill to keep the layout clean and uncrowded):
+1. **Top Architectural Scale Ruler (`#aoScaleRulerFill`)**: Razor-thin `2.5px` monochrome scroll progress indicator (reverses direction automatically in Arabic RTL).
+2. **Architectural Impact Bento Strip (`#impact`)**: 4 interactive monochrome KPI cards with concentric border-radius (`20px / 12px`), count-up animation, and expandable baseline proofs. Full Arabic localization (`مؤشر — ٠١..٠٤`, `١٢+`, `٣٥٠٬٠٠٠+ م٢`, `٥٠٠+ مليون ريال`, `١٠٠٪`, localized Arabic dates and details with zero stray English letters).
+3. **Executive Contact Enhancements (`#contact`)**: Subtle monochrome availability status pill + tactile one-click `Copy` / `نسخ` buttons for Direct WhatsApp and Executive Email.
+4. **Original Fonts & Arabic Polish**: Kept 100% original typography (`SF Pro` for English LTR, `Thmanyah Serif Display`/`Text` for all Arabic RTL — zero new Google Fonts). Removed the black background box behind `عبدالعزيز عثمان` in the Arabic navbar and fixed the orphan word `السعودي.` in `القدرات` (`max-width: 100%; text-wrap: pretty`).
+
+**Changed files:** `index.html`, `index-demo.html`, `ANTIGRAVITY_HANDOFF.md` (100% SHA-256 parity between `D:\_Course\PORTFOLIO` and `D:\_Course\PORTFOLIO_DEPLOY`).
+**Verification:** `node --check` passed on all inline scripts; zero `fonts.googleapis.com` / `Space Grotesk` / `IBM Plex` / `ao-floating-spy` references.
